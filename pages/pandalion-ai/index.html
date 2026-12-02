@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="description" content="Pandalion AI: a friendly, free AI assistant from the Pandalion village. Chat, write, learn, code and paint pictures.">
+  <title>Pandalion AI · your friendly AI buddy</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/pandalion.css?v=20261202d">
+  <link rel="stylesheet" href="../../css/pandalion-ai.css?v=20261202d">
+</head>
+<body class="ai-page dark">
+<script>try{if(localStorage.getItem("pandalion_ai_theme")==="light")document.body.classList.remove("dark")}catch(_){}</script>
+
+<div class="ai-app" id="app">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="ai-side" id="side" aria-label="Chats">
+    <div class="side-top">
+      <a class="logo" href="../../index.html" aria-label="Back to Pandalion">
+        <img class="logo-mark" src="../../assets/img/logo.svg" alt="" width="132" height="84">
+        <span class="logo-word">Panda<span>lion</span> <em>AI</em></span>
+      </a>
+      <button class="side-close" id="sideClose" aria-label="Close menu">✕</button>
+    </div>
+    <button class="btn new-chat" id="newChat">✨ New chat</button>
+    <div class="side-label">Your chats</div>
+    <nav class="chat-list" id="chatList"></nav>
+
+    <div class="side-bottom">
+      <label class="side-label" for="engineSelect">AI engine</label>
+      <select id="engineSelect" class="engine-select">
+        <option value="free">🌿 Free cloud (no sign-in)</option>
+        <option value="puter">🦁 Smart (free Puter sign-in)</option>
+        <option value="device">🐼 On my device (private)</option>
+      </select>
+      <p class="engine-note" id="engineNote"></p>
+      <div class="side-links">
+        <a href="../../index.html">🏡 Village</a>
+        <a href="../render-room/index.html">🖼️ Render Room</a>
+      </div>
+    </div>
+  </aside>
+  <div class="side-scrim" id="sideScrim"></div>
+
+  <!-- ================= MAIN ================= -->
+  <main class="ai-main">
+    <header class="ai-top">
+      <button class="icon-round" id="sideOpen" aria-label="Open chats">☰</button>
+      <div class="ai-title">
+        <b id="chatTitle">Pandalion AI</b>
+        <span class="status"><i class="dot" id="statusDot"></i><span id="statusText">Ready to help</span></span>
+      </div>
+      <label class="persona-pill" title="Pandalion's personality">
+        <span class="sr-only">Personality</span>
+        <select id="personaSelect" aria-label="Personality"></select>
+      </label>
+      <button class="icon-round" id="themeBtn" title="Light / dark" aria-label="Switch light or dark look">🌙</button>
+      <button class="icon-round" id="clearChat" title="Delete this chat" aria-label="Delete this chat">🗑️</button>
+    </header>
+
+    <section class="thread" id="thread" aria-live="polite">
+      <!-- welcome -->
+      <div class="welcome" id="welcome">
+        <div class="duo" aria-hidden="true">
+          <img src="../../assets/img/panda-wave.webp" alt="" class="duo-panda">
+          <img src="../../assets/img/lion-wave.svg" alt="" class="duo-lion">
+          <span class="duo-heart">♥</span>
+        </div>
+        <h1>Hi! I'm <span>Pandalion AI</span></h1>
+        <p>Your friendly buddy from the Pandalion village. Chat, <b>🌐 search the live web</b>, <b>🧠 think hard</b>, paint <b>🎨 pictures</b>, or drop in a photo or file and ask me about it. Try the 😂 Fun or 🔥 Roast personality up top!</p>
+        <div class="starters" id="starters"></div>
+      </div>
+    </section>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <div class="mode-row">
+        <button type="button" class="mode-chip on" data-mode="chat">💬 Chat</button>
+        <button type="button" class="mode-chip" data-mode="image">🎨 Image</button>
+        <button type="button" class="mode-chip" data-mode="video">🎬 Video</button>
+        <span class="mode-sep" aria-hidden="true"></span>
+        <button type="button" class="tog-chip" data-toggle="search" aria-pressed="false" title="Look things up on the live web">🌐 Search</button>
+        <button type="button" class="tog-chip" data-toggle="think" aria-pressed="false" title="Think step by step before answering">🧠 Think</button>
+        <select id="aspectSelect" class="mini-select" aria-label="Picture shape" hidden>
+          <option value="1:1">⬜ Square</option>
+          <option value="9:16">📱 Tall 9:16</option>
+          <option value="16:9">🖥️ Wide 16:9</option>
+        </select>
+        <select id="videoKind" class="mini-select" aria-label="Video type" hidden>
+          <option value="ai">🌟 PixVerse (best)</option>
+          <option value="hf">🆓 Free AI video</option>
+          <option value="anim">✨ Animated picture</option>
+        </select>
+        <select id="styleSelect" class="mini-select" aria-label="Style" hidden></select>
+        <span class="cooldown" id="cooldown" hidden></span>
+      </div>
+      <div class="attach-tray" id="attachTray" hidden></div>
+      <div class="compose-box">
+        <div class="attach-wrap">
+          <button type="button" class="icon-round attach" id="attachBtn" title="Add photos, videos or files" aria-label="Add photos, videos or files" aria-haspopup="true" aria-expanded="false">＋</button>
+          <div class="attach-menu" id="attachMenu" hidden>
+            <button type="button" data-pick="image">📸 Photos</button>
+            <button type="button" data-pick="camera">📷 Take a photo</button>
+            <button type="button" data-pick="video">🎬 Video</button>
+            <button type="button" data-pick="file">📄 Files (PDF, Word, Excel, text, code)</button>
+          </div>
+        </div>
+        <input type="file" id="pickImage" accept="image/*" multiple hidden>
+        <input type="file" id="pickCamera" accept="image/*" capture="environment" hidden>
+        <input type="file" id="pickVideo" accept="video/*" hidden>
+        <input type="file" id="pickFile" accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md,.json,.html,.htm,.css,.js,.ts,.py,.cs,.java,.c,.cpp,.xml,.yaml,.yml,.sql,.log,.ini,.zul,text/*" multiple hidden>
+        <button type="button" class="icon-round mic" id="micBtn" title="Speak" aria-label="Speak your message">🎤</button>
+        <textarea id="input" rows="1" maxlength="4000" placeholder="Ask Pandalion anything… 🐼🦁" aria-label="Message Pandalion AI"></textarea>
+        <button type="button" class="send stop" id="stopBtn" aria-label="Stop" hidden>■</button>
+        <button type="submit" class="send" id="sendBtn" aria-label="Send">➤</button>
+      </div>
+      <p class="fineprint">Pandalion AI can make mistakes. Please double-check important things. 🐾</p>
+    </form>
+  </main>
+</div>
+
+<div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+  <div><span>📥</span><b>Drop photos, videos or files here</b><small>Pandalion AI will look at them for you</small></div>
+</div>
+
+<script src="../../js/main.js?v=20261202d"></script>
+<script src="../../js/config.js?v=20261202d"></script>
+<script src="../../js/pandalion-ai.js?v=20261202d"></script>
+</body>
+</html>
