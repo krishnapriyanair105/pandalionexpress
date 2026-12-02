@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /google-apps-script/
+
+Sitemap: https://pandalion.in/sitemap.xml
