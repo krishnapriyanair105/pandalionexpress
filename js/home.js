@@ -45,8 +45,20 @@
       });
       if (error) throw error;
     };
-    // 2) email it to you through FormSubmit (free). The first note sends an "Activate" email to that inbox.
+    // 2) email it to you.
+    //    If suggestionMailUrl is set: your Google Apps Script sends it FROM hellopandalion@gmail.com.
+    //    Otherwise: FormSubmit (free) sends it from its own address.
     const sendEmail = async () => {
+      if (cfg.suggestionMailUrl) {
+        const res = await fetch(cfg.suggestionMailUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },   // keeps Google happy (no pre-check request)
+          body: JSON.stringify({ ...note, page: location.href, website: "" })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) throw new Error(data.error || "HTTP " + res.status);
+        return;
+      }
       const to = cfg.suggestionEmailTo;
       if (!to) throw new Error("no email set");
       const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(to), {
