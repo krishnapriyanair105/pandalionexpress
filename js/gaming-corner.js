@@ -427,15 +427,127 @@
   function finishWord(userWon) {
     W.over = true;
     const n = W.tries.length;
+    const hintNote = W.hint ? " with a little hint." : " without any hint! 🌟";
     const rev = $("#wReveal");
     rev.innerHTML = "";
     W.secret.split("").forEach((c) => { const t = document.createElement("span"); t.className = "t g"; t.textContent = c.toUpperCase(); rev.appendChild(t); });
-    const hintNote = W.hint ? " with a little hint." : " without any hint! 🌟";
     showResult("w", userWon, userWon
       ? { title: "🎉 You found it!", text: `You guessed the lion's word in ${n} ${n === 1 ? "try" : "tries"}${hintNote} The lion is celebrating your win!`, btn: "Play again 🔁" }
       : { title: "🦁 Lion wins!", text: "That was the secret word. The lion is doing a victory dance! Want another go?", btn: "Try again 🔁", winner: "lion" });
   }
   $("#wAgain").addEventListener("click", startWord);
+
+  /* =========================================================
+     4. HANGMAN (balloon edition)
+     Guess one letter at a time. Each wrong letter pops one of the panda's balloons.
+     ========================================================= */
+  const BALLOONS = 6;
+  const BALLOON_COLORS = ["#ff8fab", "#ffd166", "#7cc4ff", "#9ee493", "#c9b6ff", "#ffad7a"];
+  const H = { secret: "", tried: [], wrong: 0, over: false };
+
+  function startHang() {
+    let next;
+    do { next = WORDS[Math.floor(Math.random() * WORDS.length)]; } while (next === H.secret && WORDS.length > 1);
+    Object.assign(H, { secret: next, tried: [], wrong: 0, over: false });
+    $("#hResult").hidden = true; $("#hPlay").hidden = false;
+    say($("#hLionSays"), `Guess my word one letter at a time! Every wrong letter pops one of the panda's balloons. Don't let all ${BALLOONS} pop! 🎈`);
+    const rows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+    const pad = $("#hPad");
+    pad.innerHTML = "";
+    rows.forEach((r) => {
+      const row = document.createElement("div");
+      row.className = "qrow";
+      buildPad(row, r.split("").map((c) => ({ key: c, label: c.toUpperCase() })), hangKey);
+      pad.appendChild(row);
+    });
+    const bb = $("#hBalloons");
+    bb.innerHTML = "";
+    for (let i = 0; i < BALLOONS; i++) {
+      const b = document.createElement("span");
+      b.className = "balloon";
+      b.style.setProperty("--c", BALLOON_COLORS[i % BALLOON_COLORS.length]);
+      b.style.setProperty("--tilt", (i - (BALLOONS - 1) / 2) * 9 + "deg");
+      b.style.animationDelay = i * 0.25 + "s";
+      bb.appendChild(b);
+    }
+    drawHang(); drawHangNotes();
+  }
+
+  function drawHang() {
+    const box = $("#hWord");
+    box.innerHTML = "";
+    H.secret.split("").forEach((c) => {
+      const s = document.createElement("span");
+      const shown = H.tried.includes(c) || H.over;
+      s.className = "blank" + (shown ? " shown" : "") + (H.over && !H.tried.includes(c) ? " missed" : "");
+      s.textContent = shown ? c.toUpperCase() : "";
+      box.appendChild(s);
+    });
+    const left = BALLOONS - H.wrong;
+    $("#hLives").textContent = `🎈 ${left} of ${BALLOONS} balloons left`;
+    $("#hLives").classList.toggle("low", left <= 2);
+    $("#hLen").textContent = `${H.secret.length} letters`;
+    // pop balloons and let the panda sink a little with each one
+    $("#hBalloons").querySelectorAll(".balloon").forEach((b, i) => b.classList.toggle("popped", i >= left));
+    $("#hFloater").style.setProperty("--sink", H.wrong / BALLOONS);
+  }
+
+  function drawHangNotes() {
+    const ol = $("#hNotes");
+    ol.innerHTML = "";
+    if (!H.tried.length) { ol.innerHTML = '<li class="empty">No letters yet.</li>'; return; }
+    const li = document.createElement("li");
+    li.className = "hang-row";
+    H.tried.forEach((c) => {
+      const t = document.createElement("span");
+      const ok = H.secret.includes(c);
+      t.className = "t " + (ok ? "g" : "r");
+      t.textContent = c.toUpperCase();
+      t.title = ok ? "In the word" : "Not in the word";
+      li.appendChild(t);
+    });
+    ol.appendChild(li);
+    const right = H.tried.filter((c) => H.secret.includes(c)).length;
+    const sum = document.createElement("li");
+    sum.className = "hang-sum";
+    sum.innerHTML = `<span><i class="t g"></i>${right} right</span><span><i class="t r"></i>${H.wrong} wrong</span>`;
+    ol.appendChild(sum);
+  }
+
+  function hangKey(k) {
+    if (H.over || $("#hPlay").hidden || !/^[a-z]$/.test(k)) return;
+    const lion = $("#hLionSays");
+    if (H.tried.includes(k)) { say(lion, `You already tried ${k.toUpperCase()}! 😉`, "warn"); return; }
+    H.tried.push(k);
+    const key = $("#hPad").querySelector(`[data-key="${k}"]`);
+    const hit = H.secret.includes(k);
+    if (key) { key.classList.add(hit ? "g" : "r"); key.disabled = true; }
+    if (hit) {
+      const n = H.secret.split("").filter((c) => c === k).length;
+      say(lion, n > 1 ? `Yes! There are ${n} ${k.toUpperCase()}s! 🎉` : `Yes! ${k.toUpperCase()} is in my word! ✨`, "good");
+    } else {
+      H.wrong++;
+      const left = BALLOONS - H.wrong;
+      say(lion, left ? `Pop! 💥 No ${k.toUpperCase()}. ${left} ${left === 1 ? "balloon" : "balloons"} left!` : "Pop! 💥 That was the last balloon!", "warn");
+      shake($("#hScene"));
+    }
+    drawHang(); drawHangNotes();
+    if (H.secret.split("").every((c) => H.tried.includes(c))) return finishHang(true);
+    if (H.wrong >= BALLOONS) return finishHang(false);
+  }
+
+  function finishHang(userWon) {
+    H.over = true;
+    drawHang();
+    const rev = $("#hReveal");
+    rev.innerHTML = "";
+    H.secret.split("").forEach((c) => { const t = document.createElement("span"); t.className = "t g"; t.textContent = c.toUpperCase(); rev.appendChild(t); });
+    const left = BALLOONS - H.wrong;
+    setTimeout(() => showResult("h", userWon, userWon
+      ? { title: "🎉 You saved the panda!", text: `You found the word with ${left} ${left === 1 ? "balloon" : "balloons"} still floating! The lion is celebrating your win!`, btn: "Play again 🔁" }
+      : { title: "🦁 Lion wins!", text: "All the balloons popped and the panda drifted down safely. That was the word! Want another go?", btn: "Try again 🔁", winner: "lion" }), 700);
+  }
+  $("#hAgain").addEventListener("click", startHang);
 
   /* ---------- shared result screen: the lion celebrates the winner ---------- */
   function showResult(p, userWon, r) {
@@ -459,6 +571,10 @@
   document.addEventListener("keydown", (e) => {
     if (e.target.closest("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
     const view = location.hash.slice(1);
+    if (view === "hang") {
+      if (/^[a-z]$/i.test(e.key)) { e.preventDefault(); hangKey(e.key.toLowerCase()); flashKey("#hPad", e.key.toLowerCase()); }
+      return;
+    }
     if (view === "word") {
       const wk = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : e.key === "Backspace" ? "back" : e.key === "Enter" ? "enter" : null;
       if (wk) { e.preventDefault(); wordKey(wk); flashKey("#wPad", wk); }
@@ -477,11 +593,12 @@
 
   /* ---------- views (#menu, #number, #code) ---------- */
   function route() {
-    const v = ["number", "code", "word"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "menu";
+    const v = ["number", "code", "word", "hang"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "menu";
     document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== v));
     if (v === "code" && !C.secret) startCode();
     if (v === "word" && !W.secret) startWord();
-    document.title = ({ number: "Guess the Number · ", code: "Lion's Secret Code · ", word: "Guess the Word · " }[v] || "") + "Gaming Corner · Pandalion";
+    if (v === "hang" && !H.secret) startHang();
+    document.title = ({ number: "Guess the Number · ", code: "Lion's Secret Code · ", word: "Guess the Word · ", hang: "Hangman · " }[v] || "") + "Gaming Corner · Pandalion";
     window.scrollTo({ top: 0, behavior: "auto" });
   }
   window.addEventListener("hashchange", route);
