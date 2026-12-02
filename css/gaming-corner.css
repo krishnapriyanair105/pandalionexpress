@@ -126,6 +126,34 @@ a.game-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: var(-
 .reveal-word { flex-wrap: wrap; justify-content: center; }
 .reveal-word .t { width: 42px; height: 50px; font-size: 24px; }
 
+/* hangman: balloons, panda, blanks */
+.sky-scene { position: relative; width: min(100%, 420px); height: 320px; border-radius: 24px; overflow: hidden;
+  background: linear-gradient(180deg, #dff1ff 0%, #f1f9ff 74%, #e9f6e2 74%); border: 2px solid #d6ecfa; }
+.sky-scene::before { content: "☁️"; position: absolute; left: 14%; top: 18px; font-size: 34px; opacity: .8; animation: drift-c 14s linear infinite alternate; }
+.sky-scene::after { content: "☁️"; position: absolute; right: 12%; top: 54px; font-size: 26px; opacity: .7; animation: drift-c 10s linear infinite alternate-reverse; }
+@keyframes drift-c { to { transform: translateX(30px); } }
+.ground { position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: linear-gradient(180deg, #cfeac2, #b9dfaa); }
+.floater { --sink: 0; position: absolute; left: 50%; top: 10px; z-index: 2; display: flex; flex-direction: column; align-items: center;
+  transform: translate(-50%, calc(var(--sink) * 100px)); transition: transform .8s cubic-bezier(.3, 1.4, .5, 1); }
+.balloons { display: flex; justify-content: center; gap: 2px; height: 96px; position: relative; }
+.balloon { --c: #ff8fab; --tilt: 0deg; position: relative; width: 36px; height: 44px; border-radius: 50% 50% 48% 48%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.75) 0 12%, transparent 13%), var(--c);
+  transform: rotate(var(--tilt)); transform-origin: 50% 160%; animation: sway 3s ease-in-out infinite; box-shadow: inset -4px -6px 0 rgba(0,0,0,.08); }
+.balloon::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 52px; background: rgba(80, 80, 80, .45); transform: translateX(-50%); }
+.balloon.popped { animation: popBalloon .45s ease-out forwards; animation-delay: 0s !important; }
+@keyframes popBalloon { 0% { transform: rotate(var(--tilt)) scale(1); opacity: 1; } 40% { transform: rotate(var(--tilt)) scale(1.35); opacity: .9; } 100% { transform: rotate(var(--tilt)) scale(0); opacity: 0; } }
+.hang-panda { width: 84px; height: 104px; object-fit: contain; margin-top: 0; filter: drop-shadow(0 6px 6px rgba(0,0,0,.12)); }
+.blanks { display: flex; justify-content: center; gap: 8px; width: 100%; }
+.blank { flex: 0 1 42px; min-width: 22px; height: 52px; border-bottom: 5px solid #cfc3a8; display: grid; place-items: center;
+  font-family: var(--font-head); font-size: 32px; font-weight: 700; color: var(--ink); }
+.blank.shown { border-color: var(--sage); animation: bubblePop .3s var(--bounce); }
+.blank.missed { color: #e05d5d; border-color: #ef9a9a; }
+.hang-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.hang-row .t { width: 34px; height: 38px; font-size: 19px; animation: bubblePop .3s var(--bounce); }
+.hang-sum { display: flex; gap: 14px; font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-top: 6px; }
+.hang-sum span { display: inline-flex; align-items: center; gap: 6px; }
+.hang-sum .t { width: 14px; height: 14px; border-radius: 4px; }
+
 /* ---------- side note ---------- */
 .sidenote { padding: 20px 18px; position: sticky; top: 96px; max-height: calc(100vh - 120px); display: flex; flex-direction: column; }
 .sidenote h3 { font-size: 20px; margin-bottom: 12px; }
@@ -195,7 +223,9 @@ a.game-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: var(-
   .qrow .key { height: 48px; font-size: 16px; border-radius: 10px; }
   .qrow .key.wide-key { font-size: 12.5px; }
   .wslot { width: 38px; height: 48px; font-size: 24px; }
+  .blanks { gap: 5px; }
+  .blank { height: 44px; font-size: 24px; border-bottom-width: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .menu-art, .lion-party img, .winner, .pill.low { animation: none; }
+  .menu-art, .lion-party img, .winner, .pill.low, .balloon, .sky-scene::before, .sky-scene::after { animation: none; }
 }
