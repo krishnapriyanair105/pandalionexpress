@@ -6,6 +6,12 @@ window.PANDALION_CONFIG = {
   supabaseUrl: "https://oeriuexkhrwzblfkozss.supabase.co",
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9lcml1ZXhraHJ3emJsZmtvenNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQyNjAwNjQsImV4cCI6MjA3OTgzNjA2NH0.850b53ovl1lk9iXSmgV9PJmprzsCLipIqrw03kQ2cOc",
 
+  // ---------------- Suggest Box ----------------
+  // Every note is saved in Supabase (pl_suggestions) AND emailed here (free, via formsubmit.co).
+  // The very first note sends an "Activate Form" email to this address: open it and click Activate once.
+  // After that, FormSubmit gives you a random code you can paste here instead of the email to hide it from spammers.
+  suggestionEmailTo: "pandalionindia@gmail.com",
+
   // ---------------- Pandalion AI (chat) ----------------
   // RECOMMENDED (free). Leave "" to use the keyless free tier (text only, 1 message / 30 s, pictures may be refused).
   // With a free key you get: faster chat, photo understanding on the Free cloud engine,
