@@ -229,3 +229,17 @@ a.game-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: var(-
 @media (prefers-reduced-motion: reduce) {
   .menu-art, .lion-party img, .winner, .pill.low, .balloon, .sky-scene::before, .sky-scene::after { animation: none; }
 }
+
+/* ---------- "How to play" text (helps people and search engines) ---------- */
+.seo-info { margin-top: 34px; background: var(--paper); border: 2px solid var(--line); border-radius: var(--r-lg); padding: 26px 30px; box-shadow: var(--shadow-soft); }
+.seo-info h2 { font-size: 24px; margin: 0 0 12px; }
+.seo-info h2:not(:first-child) { margin-top: 22px; }
+.seo-info h3 { font-size: 17px; margin: 14px 0 4px; }
+.seo-info p, .seo-info li { color: var(--ink-soft); font-weight: 600; line-height: 1.65; }
+.seo-info ol, .seo-info ul { padding-left: 22px; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.seo-info a { color: var(--sage-dark); font-weight: 800; }
+.seo-info .tip { margin-top: 14px; background: var(--honey-soft); border-radius: 14px; padding: 10px 14px; color: var(--ink); }
+.more-games { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.more-games a { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--sage-soft); text-decoration: none; }
+.more-games a:hover { background: #d3ebcd; }
+@media (max-width: 520px) { .seo-info { padding: 20px 18px; } }
