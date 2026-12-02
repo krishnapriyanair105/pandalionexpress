@@ -593,13 +593,20 @@
 
   /* ---------- views (#menu, #number, #code) ---------- */
   function route() {
-    const v = ["number", "code", "word", "hang"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "menu";
+    // game pages (games/…/index.html) say which game to open in <body data-game="…">
+    const games = ["number", "code", "word", "hang"];
+    const fromHash = location.hash.slice(1);
+    const v = games.includes(fromHash) ? fromHash : games.includes(document.body.dataset.game) ? document.body.dataset.game : "menu";
     document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== v));
     if (v === "code" && !C.secret) startCode();
     if (v === "word" && !W.secret) startWord();
     if (v === "hang" && !H.secret) startHang();
-    document.title = ({ number: "Guess the Number · ", code: "Lion's Secret Code · ", word: "Guess the Word · ", hang: "Hangman · " }[v] || "") + "Gaming Corner · Pandalion";
-    window.scrollTo({ top: 0, behavior: "auto" });
+    // keep each page's own search title; only change it when a game is opened with #… on the menu page
+    if (!document.body.dataset.game) {
+      if (!document.body.dataset.title) document.body.dataset.title = document.title;
+      document.title = fromHash && v !== "menu" ? ({ number: "Guess the Number", code: "Lion's Secret Code", word: "Guess the Word", hang: "Hangman" }[v] + " · Pandalion") : document.body.dataset.title;
+    }
+    if (fromHash) window.scrollTo({ top: 0, behavior: "auto" });
   }
   window.addEventListener("hashchange", route);
   route();
