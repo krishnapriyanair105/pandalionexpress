@@ -3,340 +3,284 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#cfeeff">
-  <meta name="description" content="Pandalion is a happy little village of cute tools, now with Pandalion AI, a Parcel House and a Gaming Corner. Relax. Have fun. Do great work.">
-  <title>Pandalion · Relax. Have fun. Do great work.</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg">
+  <meta name="theme-color" content="#ffe4ec">
+  <meta name="description" content="The Pandalion Gaming Corner: cosy little games with the panda and the lion.">
+  <title>Gaming Corner · Pandalion</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/pandalion.css?v=20261203a">
-  <link rel="stylesheet" href="css/home.css?v=20261203a">
+  <link rel="stylesheet" href="../../css/pandalion.css?v=20261203b">
+  <link rel="stylesheet" href="../../css/gaming-corner.css?v=20261203b">
 </head>
-<body>
+<body class="game-page">
 
-<!-- ================= HEADER ================= -->
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="#home" aria-label="Pandalion home">
-      <img class="logo-mark" src="assets/img/logo.svg" alt="" width="132" height="84">
+    <a class="logo" href="../../index.html" aria-label="Pandalion home">
+      <img class="logo-mark" src="../../assets/img/logo.svg" alt="" width="132" height="84">
       <span class="logo-word">Panda<span>lion</span></span>
     </a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Main">
-      <a class="active" href="#home">Home</a>
-      <a href="#places">Our Places</a>
-      <a class="nav-studio" href="pages/pandalion-ai/index.html">🤖 Pandalion AI <span class="badge-new">NEW</span></a>
-      <a href="#about">About</a>
-      <a href="#news">News</a>
-      <button class="btn honey park-btn park-btn-mobile" data-popup="loginOverlay">🐾 Enter the Park</button>
+      <a href="../../index.html">Home</a>
+      <a href="../../index.html#places">Our Places</a>
+      <a class="active" href="index.html">🎮 Gaming Corner</a>
+      <a class="nav-studio" href="../pandalion-ai/index.html">🤖 Pandalion AI</a>
     </nav>
-    <button class="btn honey park-btn" data-popup="loginOverlay">🐾 Enter the Park</button>
   </div>
 </header>
 
-<main>
-  <!-- ================= HERO ================= -->
-  <section id="home" class="hero">
-    <div class="sky with-leaves" aria-hidden="true">
-      <span class="sun"></span>
-      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span><span class="cloud c4"></span>
-    </div>
+<main class="wrap game-main">
 
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="eyebrow reveal">🌿 Welcome to Pandalion</span>
-        <h1 class="reveal d1">Relax.<br>Have <span class="fun">fun.</span><br><span class="line">Do <span class="great">great work.</span></span></h1>
-        <p class="reveal d2">Pandalion is a happy little village of delightful tools that make work easier, and now there's <b>Pandalion AI</b>, a free AI buddy who can chat, search the live web, think hard and paint pictures for you.</p>
-        <div class="hero-buttons reveal d3">
-          <a class="btn" href="pages/pandalion-ai/index.html">🤖 Chat with Pandalion AI <span class="arrow">→</span></a>
-          <a class="btn ghost" href="#places">🍃 Take a walk around</a>
-        </div>
-      </div>
-
-      <div class="hero-art reveal d2">
-        <div class="village-frame">
-          <span class="tape" aria-hidden="true"></span>
-          <img src="assets/img/village-world.webp" alt="The Pandalion village: Render Room, Workshop, Parcel House, Tiny Lab and Sketch Corner around a little river" width="1800" height="900">
-        </div>
-        <img class="hero-panda" src="assets/img/panda-wave.webp" alt="" aria-hidden="true">
-        <span class="speech" aria-hidden="true">Hi there! 👋</span>
-        <span class="sparkle s1" aria-hidden="true">✦</span>
-        <span class="sparkle s2" aria-hidden="true">✧</span>
-        <span class="sparkle s3" aria-hidden="true">✿</span>
+  <!-- ================= GAME MENU ================= -->
+  <section id="menu" class="view">
+    <div class="menu-hero">
+      <img src="../../assets/img/gaming-corner.svg" alt="" width="640" height="612" class="menu-art">
+      <div>
+        <span class="eyebrow">🎮 Gaming Corner</span>
+        <h1>Pick a game, <span>let's play!</span></h1>
+        <p>Cosy little games for your break, hosted by the panda and the lion.</p>
       </div>
     </div>
-
-    <div class="wrap value-strip">
-      <div class="value reveal"><span class="value-icon">💡</span><p><b>Useful tools</b><br>made simple</p></div>
-      <div class="value reveal d1"><span class="value-icon">💗</span><p><b>Made with love,</b><br>not just code</p></div>
-      <div class="value reveal d2"><span class="value-icon">🍃</span><p><b>Light-hearted,</b><br>always</p></div>
-      <div class="value reveal d3"><span class="value-icon">☕</span><p><b>Take breaks,</b><br>you deserve it</p></div>
-    </div>
-  </section>
-
-  <!-- ================= PANDALION AI SPOTLIGHT ================= -->
-  <section class="section" id="ai">
-    <div class="wrap">
-      <div class="spotlight reveal">
-        <div class="spotlight-copy">
-          <span class="eyebrow">✨ New in the village</span>
-          <h2>Meet <em>Pandalion AI</em>, your free AI buddy!</h2>
-          <p>Ask anything, in English or Manglish. It writes, explains, searches today's news, jokes around in Fun mode and paints pictures. Free, with no sign-up needed.</p>
-          <form class="ask-box" action="pages/pandalion-ai/index.html" method="get">
-            <input name="q" type="text" placeholder="Ask Pandalion AI anything…" aria-label="Ask Pandalion AI" required>
-            <button class="btn pink" type="submit">Ask ➤</button>
-          </form>
-          <ul class="spot-points">
-            <li>💬 Chat</li>
-            <li>🎨 Draw pictures</li>
-            <li>🎤 Voice typing</li>
-            <li>🔒 Private mode</li>
-          </ul>
-        </div>
-        <div class="spotlight-art">
-          <span class="filmstrip" aria-hidden="true"></span>
-          <div class="ai-duo">
-            <img src="assets/img/panda-wave.webp" alt="" class="ai-duo-panda">
-            <img src="assets/img/lion-wave.svg" alt="" class="ai-duo-lion">
-            <span class="bubble-q">How can I help? 💛</span>
-          </div>
-          <span class="floaty f1" aria-hidden="true">💬</span>
-          <span class="floaty f2" aria-hidden="true">🎨</span>
-          <span class="floaty f3" aria-hidden="true">✨</span>
-        </div>
-      </div>
+    <div class="game-cards">
+      <a class="game-card" href="#number">
+        <span class="gc-emoji">🔢</span>
+        <b>Guess the Number</b>
+        <span>The panda picks a number. Can you find it before your chances run out?</span>
+        <span class="gc-play">Play →</span>
+      </a>
+      <a class="game-card" href="#code">
+        <span class="gc-emoji">🔐</span>
+        <b>Lion's Secret Code</b>
+        <span>Crack the lion's 4-digit code with green, yellow and red clues.</span>
+        <span class="gc-play">Play →</span>
+      </a>
+      <a class="game-card" href="#word">
+        <span class="gc-emoji">🔤</span>
+        <b>Guess the Word</b>
+        <span>The lion hides a word of any length. Use the colour clues (and a hint) to find it.</span>
+        <span class="gc-play">Play →</span>
+      </a>
+      <a class="game-card" href="#hang">
+        <span class="gc-emoji">🎈</span>
+        <b>Hangman</b>
+        <span>Guess the word letter by letter. Every wrong letter pops one of the panda's balloons!</span>
+        <span class="gc-play">Play →</span>
+      </a>
     </div>
   </section>
 
-  <!-- ================= PLACES ================= -->
-  <section class="section" id="places">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow reveal">🗺️ Our Places</span>
-        <h2 class="reveal d1">Choose where you'd like to wander.</h2>
-        <p class="reveal d2">Every little house has its own purpose. Some help you work. Some help you create. All of them are happy to see you.</p>
-      </div>
+  <!-- ================= GAME 1: GUESS THE NUMBER ================= -->
+  <section id="number" class="view game" hidden>
+    <a class="back" href="#menu">← All games</a>
+    <h2 class="game-title">🔢 Guess the Number</h2>
 
-      <div class="places-grid">
-        <article class="place reveal" data-href="pages/pandalion-ai/index.html">
-          <div class="place-art art-green">
-            <span class="place-tag new">✨ NEW · FREE</span>
-            <img src="assets/img/logo.svg" alt="" width="132" height="84" style="height:150px">
-            <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
+    <div class="game-grid">
+      <div class="board">
+        <!-- step 1: range -->
+        <form class="setup" id="nSetup" autocomplete="off">
+          <div class="cast">
+            <figure class="char"><img src="../../assets/img/panda-wave.webp" alt="Panda"><figcaption>Panda</figcaption></figure>
+            <p class="bubble">Give me a range and I'll secretly pick a number in it! 🤫</p>
           </div>
-          <div class="place-body">
-            <h3>🤖 Pandalion AI</h3>
-            <p>Your friendly AI buddy. Chat, search, think and paint pictures, all for free.</p>
-            <a class="place-link" href="pages/pandalion-ai/index.html">Start chatting <span>→</span></a>
+          <div class="range-row">
+            <label>From<input class="input" id="nMin" inputmode="numeric" value="1" maxlength="10" required></label>
+            <span class="range-dash">to</span>
+            <label>To<input class="input" id="nMax" inputmode="numeric" value="100" maxlength="10" required></label>
           </div>
-        </article>
+          <p class="hint" id="nSetupHint">Whole numbers only (like 1, 50 or -10).</p>
+          <button class="btn honey big" type="submit">Start ▶</button>
+        </form>
 
-        <article class="place reveal" data-href="pages/gaming-corner/index.html" id="gaming">
-          <div class="place-art art-pink">
-            <span class="place-tag new">🎮 NEW · PLAY</span>
-            <img src="assets/img/gaming-corner.svg" alt="" width="640" height="612" loading="lazy">
-            <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
+        <!-- step 2: play -->
+        <div class="play" id="nPlay" hidden>
+          <div class="cast duo">
+            <figure class="char"><img src="../../assets/img/panda-wave.webp" alt="Panda"><figcaption>Panda</figcaption></figure>
+            <p class="bubble" id="nPandaSays"></p>
           </div>
-          <div class="place-body">
-            <h3>🎮 Gaming Corner</h3>
-            <p>Cosy little games for your break: guess the number, crack the lion's code, find the hidden word or play Hangman.</p>
-            <a class="place-link" href="pages/gaming-corner/index.html">Let's play <span>→</span></a>
+          <div class="cast duo lion-side">
+            <p class="bubble lion-bubble" id="nLionSays" aria-live="polite">Make your first guess! 🦁</p>
+            <figure class="char"><img src="../../assets/img/lion-wave.svg" alt="Lion"><figcaption>Lion</figcaption></figure>
           </div>
-        </article>
-
-        <article class="place reveal d1" data-href="pages/render-room/index.html">
-          <div class="place-art art-green">
-            <span class="place-tag">READY TO EXPLORE</span>
-            <img src="assets/img/render-room.webp" alt="" width="640" height="615" loading="lazy">
-            <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
-          </div>
-          <div class="place-body">
-            <h3>🏡 Render Room</h3>
-            <p>Turn HTML into beautiful images in a few clicks. Perfect for posts, cards and banners.</p>
-            <a class="place-link" href="pages/render-room/index.html">Enter Render Room <span>→</span></a>
-          </div>
-        </article>
-
-        <article class="place reveal d2" data-href="pages/parcel-house/index.html" id="parcel">
-          <div class="place-art art-honey">
-            <span class="place-tag">📦 TRACK A PARCEL</span>
-            <img src="assets/img/parcel-house.webp" alt="" width="640" height="612" loading="lazy">
-            <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
-          </div>
-          <div class="place-body">
-            <h3>📦 Parcel House</h3>
-            <p>Track your Pandalion Express parcel, delivered by tandem with love and care.</p>
-            <a class="place-link" href="pages/parcel-house/index.html">Track my parcel <span>→</span></a>
-          </div>
-        </article>
-
-        <article class="place reveal d3" data-popup="ticketOverlay" id="announcements">
-          <div class="place-art art-sky">
-            <span class="place-tag">📣 NEWS & UPDATES</span>
-            <img src="assets/img/announcements.webp" alt="" width="640" height="564" loading="lazy">
-            <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
-          </div>
-          <div class="place-body">
-            <h3>📣 Announcements</h3>
-            <p>Little notes from the village: new features, events and what's growing next.</p>
-            <span class="place-link">Read the latest <span>→</span></span>
-          </div>
-        </article>
-
-        <article class="place soon-card reveal d4" data-popup="labOverlay">
-          <div class="place-art art-lilac">
-            <span class="place-tag soon">🧪 EXPERIMENTING</span>
-            <span class="big-emoji">🧪</span>
-            <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
-            <span class="sparkle s1">✦</span><span class="sparkle s2">✧</span>
-          </div>
-          <div class="place-body">
-            <h3>🧪 Tiny Lab</h3>
-            <p>Small experiments, handy helpers and curious little creations bubbling away.</p>
-            <span class="place-link">Coming down the path <span>✦</span></span>
-          </div>
-        </article>
-
-        <article class="place reveal d5" data-popup="suggestionOverlay" id="suggestions">
-          <div class="place-art art-peach">
-            <span class="place-tag">💌 YOUR IDEAS</span>
-            <span class="big-emoji">💌</span>
-            <span class="heart-float h1">♥</span><span class="heart-float h2">♥</span>
-          </div>
-          <div class="place-body">
-            <h3>💡 Suggest Box</h3>
-            <p>Have a thought, a question or a tiny idea that could make Pandalion better?</p>
-            <span class="place-link">Write to us <span>→</span></span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ABOUT ================= -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="about reveal">
-        <div class="about-pandas">
-          <img class="p-wave" src="assets/img/panda-wave.webp" alt="A panda waving hello" width="444" height="560" loading="lazy">
-          <span class="heart" aria-hidden="true">♥</span>
-          <img class="p-lion" src="assets/img/lion-wave.svg" alt="A lion cub waving hello" width="440" height="560" loading="lazy">
+          <div class="status-row"><span class="pill" id="nChances"></span><span class="pill soft" id="nRange"></span></div>
+          <div class="display" id="nDisplay" aria-live="polite"><span class="ph">Your guess</span></div>
+          <div class="keypad" id="nPad"></div>
         </div>
-        <div class="about-copy">
-          <span class="eyebrow">🐾 A little place with a big heart</span>
-          <h2>Small tools.<br><em>Big smiles.</em></h2>
-          <p>Pandalion is a little village run by two best friends: a calm, cuddly <b>panda</b> 🐼 and a brave, sunny <b>lion</b> 🦁. Together they build useful things that feel a little more human. Come in, explore, make something, and take your time.</p>
-          <div class="stats">
-            <div class="stat"><b>7</b><span>little places</span></div>
-            <div class="stat"><b>4</b><span>open now</span></div>
-            <div class="stat"><b>∞</b><span>cups of tea</span></div>
+
+        <!-- step 3: result -->
+        <div class="result" id="nResult" hidden>
+          <div class="confetti-box" aria-hidden="true"></div>
+          <div class="winners">
+            <figure class="char winner" id="nWinnerFig"><img id="nWinnerImg" src="../../assets/img/panda-wave.webp" alt="Panda, the winner"><span class="trophy" aria-label="You won">🏆</span><span class="crown" aria-hidden="true">👑</span></figure>
+            <figure class="char lion-party"><img src="../../assets/img/lion-wave.svg" alt="Lion celebrating"><span class="crown" aria-hidden="true">👑</span></figure>
           </div>
-          <a class="btn" href="#places">Explore our little world <span class="arrow">→</span></a>
+          <h3 id="nResultTitle"></h3>
+          <p id="nResultText"></p>
+          <div class="result-btns">
+            <button class="btn honey" id="nAgain" type="button"></button>
+            <button class="btn ghost" id="nNewRange" type="button">Change range</button>
+          </div>
         </div>
       </div>
+
+      <aside class="sidenote">
+        <h3>📝 Your guesses</h3>
+        <ol class="notes" id="nNotes"><li class="empty">No guesses yet.</li></ol>
+      </aside>
     </div>
   </section>
 
-  <!-- ================= NEWS ================= -->
-  <section class="section" id="news">
-    <div class="wrap">
-      <div class="note-board reveal">
-        <span class="eyebrow">📣 A note from the village</span>
-        <h2>We're building this little world one house at a time.</h2>
-        <p>Pandalion AI, the Parcel House, the Gaming Corner and the Render Room are open. Tiny Lab is still being lovingly prepared, so check back as Pandalion grows. 🌱</p>
-        <button class="btn honey" data-popup="ticketOverlay">🎟️ See what's on</button>
+  <!-- ================= GAME 2: LION'S SECRET CODE ================= -->
+  <section id="code" class="view game" hidden>
+    <a class="back" href="#menu">← All games</a>
+    <h2 class="game-title">🔐 Lion's Secret Code</h2>
+
+    <div class="game-grid">
+      <div class="board">
+        <div class="play" id="cPlay">
+          <div class="cast duo lion-side">
+            <p class="bubble lion-bubble" id="cLionSays" aria-live="polite"></p>
+            <figure class="char"><img src="../../assets/img/lion-wave.svg" alt="Lion"><figcaption>Lion</figcaption></figure>
+          </div>
+          <div class="status-row"><span class="pill" id="cChances"></span></div>
+          <div class="slots" id="cSlots" aria-live="polite"></div>
+          <div class="legend">
+            <span><i class="t g"></i>Right digit, right spot</span>
+            <span><i class="t y"></i>In the code, wrong spot</span>
+            <span><i class="t r"></i>Not in the code</span>
+          </div>
+          <div class="keypad code-pad" id="cPad"></div>
+        </div>
+
+        <div class="result" id="cResult" hidden>
+          <div class="confetti-box" aria-hidden="true"></div>
+          <div class="winners">
+            <figure class="char winner" id="cWinnerFig"><img id="cWinnerImg" src="../../assets/img/panda-wave.webp" alt="Panda, the winner"><span class="trophy" aria-label="You won">🏆</span><span class="crown" aria-hidden="true">👑</span></figure>
+            <figure class="char lion-party"><img src="../../assets/img/lion-wave.svg" alt="Lion celebrating"><span class="crown" aria-hidden="true">👑</span></figure>
+          </div>
+          <h3 id="cResultTitle"></h3>
+          <div class="reveal-code" id="cReveal"></div>
+          <p id="cResultText"></p>
+          <div class="result-btns"><button class="btn honey" id="cAgain" type="button"></button></div>
+        </div>
       </div>
+
+      <aside class="sidenote">
+        <h3>📝 Your tries</h3>
+        <ol class="notes code-notes" id="cNotes"><li class="empty">No tries yet.</li></ol>
+      </aside>
     </div>
   </section>
+
+  <!-- ================= GAME 3: GUESS THE WORD ================= -->
+  <section id="word" class="view game" hidden>
+    <a class="back" href="#menu">← All games</a>
+    <h2 class="game-title">🔤 Guess the Word</h2>
+
+    <div class="game-grid">
+      <div class="board">
+        <div class="play" id="wPlay">
+          <div class="cast duo lion-side">
+            <p class="bubble lion-bubble" id="wLionSays" aria-live="polite"></p>
+            <figure class="char"><img src="../../assets/img/lion-wave.svg" alt="Lion"><figcaption>Lion</figcaption></figure>
+          </div>
+          <div class="status-row">
+            <span class="pill" id="wChances"></span>
+            <button class="pill hint-btn" id="wHint" type="button">💡 Hint: how many letters?</button>
+          </div>
+          <div class="word-input" id="wInput" aria-live="polite"></div>
+          <div class="legend">
+            <span><i class="t g"></i>Right letter, right spot</span>
+            <span><i class="t y"></i>In the word, wrong spot</span>
+            <span><i class="t r"></i>Not in the word</span>
+          </div>
+          <div class="qwerty" id="wPad"></div>
+        </div>
+
+        <div class="result" id="wResult" hidden>
+          <div class="confetti-box" aria-hidden="true"></div>
+          <div class="winners">
+            <figure class="char winner" id="wWinnerFig"><img id="wWinnerImg" src="../../assets/img/panda-wave.webp" alt="Panda, the winner"><span class="trophy" aria-label="You won">🏆</span><span class="crown" aria-hidden="true">👑</span></figure>
+            <figure class="char lion-party"><img src="../../assets/img/lion-wave.svg" alt="Lion celebrating"><span class="crown" aria-hidden="true">👑</span></figure>
+          </div>
+          <h3 id="wResultTitle"></h3>
+          <div class="reveal-code reveal-word" id="wReveal"></div>
+          <p id="wResultText"></p>
+          <div class="result-btns"><button class="btn honey" id="wAgain" type="button"></button></div>
+        </div>
+      </div>
+
+      <aside class="sidenote">
+        <h3>📝 Your guesses</h3>
+        <ol class="notes code-notes" id="wNotes"><li class="empty">No guesses yet.</li></ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= GAME 4: HANGMAN (balloon edition) ================= -->
+  <section id="hang" class="view game" hidden>
+    <a class="back" href="#menu">← All games</a>
+    <h2 class="game-title">🎈 Hangman</h2>
+
+    <div class="game-grid">
+      <div class="board">
+        <div class="play" id="hPlay">
+          <div class="cast duo lion-side">
+            <p class="bubble lion-bubble" id="hLionSays" aria-live="polite"></p>
+            <figure class="char"><img src="../../assets/img/lion-wave.svg" alt="Lion"><figcaption>Lion</figcaption></figure>
+          </div>
+          <div class="sky-scene" id="hScene" aria-hidden="true">
+            <div class="floater" id="hFloater">
+              <div class="balloons" id="hBalloons"></div>
+              <img class="hang-panda" src="../../assets/img/panda-wave.webp" alt="">
+            </div>
+            <div class="ground"></div>
+          </div>
+          <div class="status-row"><span class="pill" id="hLives"></span><span class="pill soft" id="hLen"></span></div>
+          <div class="blanks" id="hWord" aria-live="polite"></div>
+          <div class="qwerty" id="hPad"></div>
+        </div>
+
+        <div class="result" id="hResult" hidden>
+          <div class="confetti-box" aria-hidden="true"></div>
+          <div class="winners">
+            <figure class="char winner" id="hWinnerFig"><img id="hWinnerImg" src="../../assets/img/panda-wave.webp" alt="Panda, the winner"><span class="trophy" aria-label="You won">🏆</span><span class="crown" aria-hidden="true">👑</span></figure>
+            <figure class="char lion-party"><img src="../../assets/img/lion-wave.svg" alt="Lion celebrating"><span class="crown" aria-hidden="true">👑</span></figure>
+          </div>
+          <h3 id="hResultTitle"></h3>
+          <div class="reveal-code reveal-word" id="hReveal"></div>
+          <p id="hResultText"></p>
+          <div class="result-btns"><button class="btn honey" id="hAgain" type="button"></button></div>
+        </div>
+      </div>
+
+      <aside class="sidenote">
+        <h3>📝 Letters tried</h3>
+        <ol class="notes hang-notes" id="hNotes"><li class="empty">No letters yet.</li></ol>
+      </aside>
+    </div>
+  </section>
+
 </main>
 
-<!-- ================= FOOTER ================= -->
 <footer class="site-footer">
-  <img class="footer-panda" src="assets/img/panda-sit.webp" alt="" aria-hidden="true" loading="lazy">
+  <img class="footer-panda" src="../../assets/img/panda-sit.webp" alt="" aria-hidden="true" loading="lazy">
   <div class="wrap">
-    <div class="footer-brand"><img src="assets/img/logo.svg" alt="" width="132" height="84">Pandalion</div>
+    <div class="footer-brand"><img src="../../assets/img/logo.svg" alt="" width="132" height="84">Pandalion</div>
     <p>Made with a little code, a lot of care, and room for a break.</p>
     <nav class="footer-links" aria-label="Footer">
-      <a href="#home">Home</a>
-      <a href="pages/pandalion-ai/index.html">Pandalion AI</a>
-      <a href="pages/parcel-house/index.html">Parcel House</a>
-      <a href="pages/gaming-corner/index.html">Gaming Corner</a>
-      <a href="pages/render-room/index.html">Render Room</a>
-      <a href="#suggestions" data-popup="suggestionOverlay">Write to us</a>
+      <a href="../../index.html">Home</a>
+      <a href="../pandalion-ai/index.html">Pandalion AI</a>
+      <a href="../parcel-house/index.html">Parcel House</a>
+      <a href="index.html">Gaming Corner</a>
     </nav>
     <small>© <span class="year">2026</span> Pandalion. Made with love.</small>
   </div>
 </footer>
 
-<a class="ai-fab" href="pages/pandalion-ai/index.html" aria-label="Chat with Pandalion AI">
-  <img src="assets/img/logo.svg" alt=""><span>Ask Pandalion AI</span>
-</a>
-
-<!-- ================= POPUPS ================= -->
-
-<!-- Login -->
-<div id="loginOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-  <div class="popup">
-    <button class="popup-close" aria-label="Close">✕</button>
-    <div class="popup-split">
-      <div class="popup-side">
-        <span class="eyebrow">🌿 Pandalion Park</span>
-        <h2 id="loginTitle">Hello, BambooCub!</h2>
-        <p>Ready to enter the forest? Your little den awaits.</p>
-        <img class="popup-panda" src="assets/img/panda-wave.webp" alt="" aria-hidden="true">
-      </div>
-      <form class="popup-main" id="loginForm">
-        <h3>🏡 Welcome back!</h3>
-        <p class="sub">We've saved you a spot.</p>
-        <input class="input" id="username" type="text" placeholder="Username" autocomplete="username" required>
-        <input class="input" id="password" type="password" placeholder="Password" autocomplete="current-password" required>
-        <button type="submit" class="btn">Enter the forest ✨</button>
-        <p class="form-status" id="loginStatus" role="status"></p>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- Suggest Box -->
-<div id="suggestionOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="suggestTitle">
-  <div class="popup">
-    <button class="popup-close" aria-label="Close">✕</button>
-    <div class="popup-split">
-      <div class="popup-side" style="background:linear-gradient(160deg,#ffe6ee,#fff1cc)">
-        <span class="eyebrow">💌 A little note to Pandalion</span>
-        <h2 id="suggestTitle">Let's hear from you!</h2>
-        <p>Every little idea helps our world grow.</p>
-        <img class="popup-panda" src="assets/img/panda-sit.webp" alt="" aria-hidden="true">
-      </div>
-      <form id="suggestionForm" class="popup-main">
-        <label class="field-label" for="suggestionName">Your name *</label>
-        <input class="input" id="suggestionName" type="text" placeholder="What should we call you?" required>
-        <label class="field-label" for="suggestionEmail">Email address *</label>
-        <input class="input" id="suggestionEmail" type="email" placeholder="you@example.com" required>
-        <label class="field-label" for="suggestionContact">Contact number</label>
-        <input class="input" id="suggestionContact" type="tel" inputmode="numeric" placeholder="Your phone number (optional)">
-        <label class="field-label" for="suggestionMessage">Your message *</label>
-        <textarea class="input" id="suggestionMessage" rows="4" placeholder="Tell us what's on your mind…" required></textarea>
-        <button type="submit" class="btn pink" id="suggestionSend">Send with love 💛</button>
-        <p class="form-status" id="suggestionStatus" role="status"></p>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- Announcement ticket -->
-<div id="ticketOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Krishna, Live and Unfiltered: show ticket">
-  <div class="popup ticket-popup">
-    <button class="popup-close" aria-label="Close">✕</button>
-    <img src="assets/img/krishna-live-ticket.webp" alt="Krishna, Live & Unfiltered: show ticket" width="900" height="1350" loading="lazy">
-    <a class="btn honey" href="book-ticket.html">🎟️ Secure your spot right now <span class="arrow">→</span></a>
-  </div>
-</div>
-
-<script src="js/config.js?v=20261203a"></script>
-<script src="js/main.js?v=20261203a"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/home.js?v=20261203a"></script>
+<script src="../../js/config.js?v=20261203b"></script>
+<script src="../../js/main.js?v=20261203b"></script>
+<script src="../../js/gaming-corner.js?v=20261203b"></script>
 </body>
 </html>
