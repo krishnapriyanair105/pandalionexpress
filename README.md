@@ -98,24 +98,6 @@ free rules in the future. If one stops working, switch engines in the menu.
 
 ## Other notes
 - **Enter the Park** (login) and **Parcel House** tracking had no working code before. They now show friendly "coming soon" messages instead of errors. When your tracking is ready, define a `checkOrderId(id)` function and the Parcel form will call it.
-- **Suggest Box** saves every note to your Supabase table `pl_suggestions` **and** emails it to pandalionindia@gmail.com
-  (see the next section to send it from hellopandalion@gmail.com).
+- **Suggest Box** still saves to your Supabase table `pl_suggestions`, same as before.
 - The duplicate login HTML and unused CSS files were removed.
 - Animations switch off automatically for people who've set "reduce motion" on their device.
-
-## 💌 Suggest Box emails from hellopandalion@gmail.com
-Until this is set up, notes are emailed by FormSubmit (from FormSubmit's address). To send them from your own Gmail:
-1. Sign in to Google as **hellopandalion@gmail.com** and open **https://script.google.com** → **New project**.
-2. Delete what's in `Code.gs` and paste everything from `google-apps-script/suggestion-mailer.gs`. Click 💾 Save.
-3. At the top, choose **testMail** and click **Run**. Google asks for permission: **Review permissions** → choose
-   hellopandalion@gmail.com → **Advanced** → **Go to (project) (unsafe)** → **Allow**. (It's "unsafe" only because it's
-   your own unpublished script.) A test email should arrive at pandalionindia@gmail.com.
-4. Click **Deploy** → **New deployment** → ⚙️ **Web app**. Set **Execute as: Me (hellopandalion@gmail.com)** and
-   **Who has access: Anyone**. Click **Deploy** and copy the **Web app URL** (ends with `/exec`).
-5. Paste that URL into `suggestionMailUrl` in `js/config.js` and upload the site.
-
-The email uses the banner picture `assets/img/email/header.png` from your live site (`SITE` in the script), so push the site
-to see the picture. Run **testCuteMail** in the editor to send yourself a sample of the design.
-To change where notes arrive, edit `SEND_TO` in the script and deploy again (Deploy → Manage deployments → ✏️ → Version: New → Deploy).
-Gmail lets a free account send about 100 of these emails a day.
-
