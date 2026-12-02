@@ -7,9 +7,12 @@ window.PANDALION_CONFIG = {
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9lcml1ZXhraHJ3emJsZmtvenNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQyNjAwNjQsImV4cCI6MjA3OTgzNjA2NH0.850b53ovl1lk9iXSmgV9PJmprzsCLipIqrw03kQ2cOc",
 
   // ---------------- Suggest Box ----------------
-  // Every note is saved in Supabase (pl_suggestions) AND emailed here (free, via formsubmit.co).
-  // The very first note sends an "Activate Form" email to this address: open it and click Activate once.
-  // After that, FormSubmit gives you a random code you can paste here instead of the email to hide it from spammers.
+  // Every note is saved in Supabase (pl_suggestions) AND emailed to pandalionindia@gmail.com.
+  // To send the emails FROM hellopandalion@gmail.com: set up google-apps-script/suggestion-mailer.gs
+  // (steps in README.md) and paste its Web app URL here, like "https://script.google.com/macros/s/…/exec".
+  suggestionMailUrl: "https://script.google.com/macros/s/AKfycbyBhydW5sGF6tmJTqK91vZ4WBwdrR3q5Xi_Rh6ZcALVTlPVI6sVa8OEUt0t5CPWHUY2zw/exec",
+  // Backup while suggestionMailUrl is empty: FormSubmit sends from its own address to this inbox.
+  // (The first note sends an "Activate Form" email there: click Activate once.)
   suggestionEmailTo: "pandalionindia@gmail.com",
 
   // ---------------- Pandalion AI (chat) ----------------
