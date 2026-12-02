@@ -322,3 +322,5 @@
   .btn { padding: 13px 22px; font-size: 16px; }
   .note-board { padding: 40px 22px 30px; }
 }
+
+.place-body .game-link { color: var(--sage-dark); font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
