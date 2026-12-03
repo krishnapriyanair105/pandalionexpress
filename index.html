@@ -257,7 +257,7 @@
         <span class="eyebrow">📣 A note from the village</span>
         <h2>We're building this little world one house at a time.</h2>
         <p>Pandalion AI, the Parcel House, the Gaming Corner and the Render Room are open. Tiny Lab is still being lovingly prepared, so check back as Pandalion grows. 🌱</p>
-        <button class="btn honey" data-popup="ticketOverlay">🎟️ See what's on</button>
+        <button class="btn honey" data-popup="ticketOverlay">📣 See what's on</button>
       </div>
     </div>
   </section>
@@ -339,12 +339,23 @@
   </div>
 </div>
 
-<!-- Announcement ticket -->
-<div id="ticketOverlay" class="overlay" role="dialog" aria-modal="true" aria-label="Krishna, Live and Unfiltered: show ticket">
-  <div class="popup ticket-popup">
+<!-- Announcements (no announcement right now) -->
+<div id="ticketOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+  <div class="popup">
     <button class="popup-close" aria-label="Close">✕</button>
-    <img src="assets/img/krishna-live-ticket.webp" alt="Krishna, Live & Unfiltered: show ticket" width="900" height="1350" loading="lazy">
-    <a class="btn honey" href="book-ticket.html">🎟️ Secure your spot right now <span class="arrow">→</span></a>
+    <div class="popup-split">
+      <div class="popup-side">
+        <span class="eyebrow">📣 Announcements</span>
+        <h2 id="newsTitle">All quiet in the village!</h2>
+        <p>No announcements right now. The panda and lion are busy building something new.</p>
+        <img class="popup-panda" src="assets/img/panda-wave.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="popup-main">
+        <h3>🌱 Check back soon</h3>
+        <p class="sub">New games, tools and little surprises will be posted here first.</p>
+        <a class="btn" href="pages/gaming-corner/index.html">🎮 Play a game meanwhile</a>
+      </div>
+    </div>
   </div>
 </div>
 
