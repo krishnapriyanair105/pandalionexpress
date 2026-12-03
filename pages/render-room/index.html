@@ -396,7 +396,7 @@
 
 <header class="top">
   <div class="brand">
-    <img src="https://pandalion.in/images/newlogo.png" alt="Logo" class="brand-logo" />
+    <img src="../../assets/img/logo.svg" alt="Pandalion logo" class="brand-logo" width="44" height="44" />
     <h1><span class="brand-name">Pandalion</span><span class="brand-subtitle">Render Room</span></h1>
     <div class="kicker">Cute. Fierce. Pixel Perfect.</div>
   </div>
@@ -418,7 +418,15 @@
 
     <div class="code-wrap">
 <textarea id="code" spellcheck="false" autocomplete="off"><!-- Paste any HTML here. Inline &lt;style&gt; is fully supported. -->
-<img src="https://pandalion.in/images/pandalion-sample-card.png" alt="Pandalion Render Room creative picnic" style="display:block;width:720px;height:auto;border-radius:28px" /></textarea>
+&lt;div style="width:720px;padding:34px 36px;border-radius:28px;background:linear-gradient(135deg,#fff4dc,#ffe1d6 55%,#e3f4dc);font-family:Nunito,Arial,sans-serif;color:#3b2a20;display:flex;align-items:center;gap:22px;box-sizing:border-box">
+  &lt;img src="assets/img/panda-wave.webp" alt="" style="height:170px;width:auto">
+  &lt;div style="flex:1">
+    &lt;div style="font:800 14px/1 'DM Mono',monospace;letter-spacing:.2em;color:#ef7359">PANDALION · RENDER ROOM&lt;/div>
+    &lt;div style="font:800 40px/1.05 'Baloo 2',Arial,sans-serif;margin:10px 0 8px">Paste HTML,&lt;br>get a cute PNG ✦&lt;/div>
+    &lt;div style="font-size:16px;line-height:1.5">Pick a size, press Render magic, download.&lt;/div>
+  &lt;/div>
+  &lt;img src="assets/img/lion-wave.webp" alt="" style="height:170px;width:auto">
+&lt;/div></textarea>
     </div>
 
     <div class="editor-row">
@@ -441,6 +449,20 @@
             <option value="custom">custom…</option>
           </select>
           <input type="text" id="bgCustom" value="#ffffff" style="width:96px; display:none" />
+        </div>
+        <div class="field">
+          <label for="pageWidth">WIDTH</label>
+          <select id="pageWidth" title="Width for full web pages. Auto = snippets keep their own size, full pages use 1280">
+            <option value="auto" selected>auto</option>
+            <option value="390">390 phone</option>
+            <option value="768">768 tablet</option>
+            <option value="1280">1280 laptop</option>
+            <option value="1440">1440 desktop</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="baseUrl">BASE</label>
+          <input type="text" id="baseUrl" title="Relative links like css/home.css or assets/img/x.webp are loaded from here" style="width:190px" />
         </div>
       </div>
       <div class="right">
@@ -524,6 +546,11 @@
   const charEl   = $('#charCount');
   const infoEl   = $('#renderInfo');
   const toastEl  = $('#toast');
+  const widthEl  = $('#pageWidth');
+  const baseEl   = $('#baseUrl');
+  // Relative links (css/home.css, assets/img/…) are loaded from the site root by default
+  // Opened by double-clicking the file? Chrome blocks local pictures there, so use the live site
+  baseEl.value = location.protocol === 'file:' ? 'https://pandalion.in/' : new URL('../../', location.href).href;
 
   const SCALES = [100, 90, 80, 70, 50];
   const activeScales = new Set(SCALES);
@@ -663,8 +690,129 @@
     return bgEl.value;
   }
 
+  function baseHref(){
+    const raw = (baseEl.value || '').trim();
+    const fallback = location.protocol === 'file:' ? 'https://pandalion.in/' : new URL('../../', location.href).href;
+    try { return raw ? new URL(raw, location.href).href : fallback; }
+    catch (e) { return fallback; }
+  }
+
+  // Is this a whole web page (with <html>/<head>/<body> or stylesheet links)?
+  function isFullPage(code){
+    return /<\s*(!doctype|html|head|body)\b|<\s*link\b[^>]*stylesheet/i.test(code);
+  }
+
+  function absolutise(u){
+    if (!u || /^(data:|blob:|upload:|https?:|\/\/|#)/i.test(u)) return u;
+    try { return new URL(u, baseHref()).href; } catch (e) { return u; }
+  }
+
+  // Snippet mode: point relative image paths at the BASE address
+  function fixRelativeLinks(root){
+    root.querySelectorAll('img[src]').forEach(img => {
+      const raw = img.getAttribute('src');
+      const abs = absolutise(raw);
+      if (abs !== raw) img.setAttribute('src', abs);
+      img.removeAttribute('srcset');
+      img.removeAttribute('loading');
+    });
+    root.querySelectorAll('[style*="url("]').forEach(el => {
+      const st = el.getAttribute('style');
+      const out = st.replace(/url\((['"]?)([^)'"]+)\1\)/gi, (m, q, u) => 'url("' + absolutise(u) + '")');
+      if (out !== st) el.setAttribute('style', out);
+    });
+  }
+
+  // Full-page mode: load the page in a hidden frame so its CSS, fonts and images all work
+  let frame = null;
+  function loadFrame(code, width){
+    return new Promise((resolve) => {
+      if (frame) frame.remove();
+      frame = document.createElement('iframe');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.tabIndex = -1;
+      frame.style.cssText = 'position:fixed;left:-20000px;top:0;border:0;visibility:hidden;width:' + width + 'px;height:900px';
+      let html = code;
+      if (!/<base\b/i.test(html)) {
+        const tag = '<base href="' + baseHref().replace(/"/g, '&quot;') + '">';
+        if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, m => m + tag);
+        else html = tag + html;
+      }
+      let done = false;
+      const finish = () => { if (!done) { done = true; resolve(frame); } };
+      frame.addEventListener('load', () => setTimeout(finish, 900), { once:true });
+      setTimeout(finish, 12000); // never hang forever
+      frame.srcdoc = html;
+      document.body.appendChild(frame);
+    });
+  }
+
+  // Copy every picture into the page as data so the browser never blocks the PNG export
+  const dataCache = new Map();
+  function toData(url){
+    if (!url || /^data:/i.test(url)) return Promise.resolve(url);
+    if (!dataCache.has(url)) {
+      dataCache.set(url, fetch(url, { mode: 'cors', credentials: 'omit' })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(b => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(b); }))
+        .catch(() => null));
+    }
+    return dataCache.get(url);
+  }
+  const BLANK = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+  async function inlineAllImages(doc){
+    const win = doc.defaultView;
+    const jobs = [];
+    doc.querySelectorAll('img').forEach(img => {
+      const src = img.currentSrc || img.src;
+      if (!src || /^data:/i.test(src)) return;
+      jobs.push(toData(src).then(d => {
+        const w = img.width, h = img.height;
+        img.removeAttribute('srcset'); img.removeAttribute('sizes');
+        img.parentElement && img.parentElement.tagName === 'PICTURE' && img.parentElement.querySelectorAll('source').forEach(x => x.remove());
+        if (w && h && !img.getAttribute('width')) { img.style.width = w + 'px'; img.style.height = h + 'px'; }
+        img.src = d || BLANK;
+      }));
+    });
+    doc.querySelectorAll('*').forEach(el => {
+      {
+        const bgImg = win.getComputedStyle(el).backgroundImage;
+        if (!bgImg || bgImg === 'none' || !/url\(/i.test(bgImg)) return;
+        const urls = [...bgImg.matchAll(/url\((['"]?)(.*?)\1\)/gi)].map(m => m[2]);
+        jobs.push(Promise.all(urls.map(toData)).then(list => {
+          let out = bgImg; urls.forEach((u, i) => { out = out.split(u).join(list[i] || BLANK); });
+          el.style.backgroundImage = out;
+        }));
+      }
+    });
+    await Promise.all(jobs);
+    await waitForImages(doc);
+  }
+
+  async function renderFullPage(dpr, bg){
+    const w = widthEl.value === 'auto' ? 1280 : parseInt(widthEl.value, 10);
+    infoEl.innerHTML = '<span class="spinner"></span> loading page @ ' + w + 'px…';
+    const f = await loadFrame(codeEl.value, w);
+    const doc = f.contentDocument;
+    // let lazy images load and any "reveal on scroll" bits show
+    swapImagesWithUploads(doc);
+    doc.querySelectorAll('img[loading="lazy"]').forEach(i => i.loading = 'eager');
+    doc.querySelectorAll('.reveal,.fade-in,[data-reveal]').forEach(el => el.classList.add('in', 'visible', 'show', 'revealed'));
+    await waitForImages(doc);
+    infoEl.innerHTML = '<span class="spinner"></span> packing pictures…';
+    await inlineAllImages(doc);
+    try { await doc.fonts.ready; } catch (e) {}
+    const h = Math.max(doc.documentElement.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+    infoEl.innerHTML = '<span class="spinner"></span> rendering @ ' + dpr + 'x…';
+    return html2canvas(doc.documentElement, {
+      backgroundColor: bg, scale: dpr, useCORS: true, allowTaint: false, logging: false,
+      width: w, height: h, windowWidth: w, windowHeight: 900, x: 0, y: 0, scrollX: 0, scrollY: 0,
+    });
+  }
+
   function prepareSource(){
     sourceEl.innerHTML = codeEl.value;
+    fixRelativeLinks(sourceEl);
     swapImagesWithUploads(sourceEl);
     sourceEl.style.width  = 'auto';
     sourceEl.style.height = 'auto';
@@ -683,10 +831,17 @@
   }
 
   async function renderSourceCanvas(){
-    prepareSource();
-    await waitForImages(sourceEl);
     const dpr = parseInt(dprEl.value, 10) || 2;
     const bg  = currentBg();
+    if (isFullPage(codeEl.value)) {
+      const c = await renderFullPage(dpr, bg);
+      latestCanvas = c;
+      infoEl.textContent = c.width + ' × ' + c.height + ' px (dpr ' + dpr + ', full page)';
+      return c;
+    }
+    prepareSource();
+    if (widthEl.value !== 'auto') { sourceEl.style.display = 'block'; sourceEl.style.width = widthEl.value + 'px'; }
+    await waitForImages(sourceEl);
     infoEl.innerHTML = '<span class="spinner"></span> rendering @ ' + dpr + 'x…';
     const canvas = await html2canvas(sourceEl, {
       backgroundColor: bg,
@@ -793,8 +948,20 @@
   }
 
   $('#renderBtn').addEventListener('click', async () => {
-    try { await renderSourceCanvas(); renderThumbs(); toast('Rendered ✓'); }
-    catch (e) { console.error(e); infoEl.textContent = 'error: ' + e.message; toast('Render failed'); }
+    try {
+      await renderSourceCanvas();
+      latestCanvas.getContext('2d').getImageData(0, 0, 1, 1); // throws if the browser blocked export
+      renderThumbs(); toast('Rendered ✓');
+    } catch (e) {
+      console.error(e);
+      latestCanvas = null; renderThumbs();
+      if (e && e.name === 'SecurityError') {
+        infoEl.textContent = location.protocol === 'file:'
+          ? 'blocked: open the Render Room with Start Pandalion.bat or on pandalion.in, not by double-clicking the file'
+          : 'blocked: a picture from another website does not allow downloads. Upload it in step 03 instead.';
+        toast('A picture blocked the export');
+      } else { infoEl.textContent = 'error: ' + e.message; toast('Render failed'); }
+    }
   });
 
   $('#downloadCurrent').addEventListener('click', () => {
@@ -829,7 +996,15 @@
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); $('#renderBtn').click(); }
   });
 
-  const SAMPLE = `<img src="https://pandalion.in/images/pandalion-sample-card.png" alt="Pandalion Render Room creative picnic" style="display:block;width:820px;height:auto;border-radius:28px" />`;
+  const SAMPLE = `<div style="width:720px;padding:34px 36px;border-radius:28px;background:linear-gradient(135deg,#fff4dc,#ffe1d6 55%,#e3f4dc);font-family:Nunito,Arial,sans-serif;color:#3b2a20;display:flex;align-items:center;gap:22px;box-sizing:border-box">
+  <img src="assets/img/panda-wave.webp" alt="" style="height:170px;width:auto">
+  <div style="flex:1">
+    <div style="font:800 14px/1 'DM Mono',monospace;letter-spacing:.2em;color:#ef7359">PANDALION · RENDER ROOM</div>
+    <div style="font:800 40px/1.05 'Baloo 2',Arial,sans-serif;margin:10px 0 8px">Paste HTML,<br>get a cute PNG ✦</div>
+    <div style="font-size:16px;line-height:1.5">Pick a size, press Render magic, download.</div>
+  </div>
+  <img src="assets/img/lion-wave.webp" alt="" style="height:170px;width:auto">
+</div>`;
 
   buildChips();
   renderThumbs();
