@@ -4,15 +4,15 @@
    ========================================================= */
 
 /* ---------- lobby ---------- */
-.mp-hero { display: grid; grid-template-columns: 260px 1fr; gap: 26px; align-items: center; margin: 6px 0 26px; }
-.mp-duo { display: flex; align-items: flex-end; justify-content: center; }
+.mp-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.mp-duo { display: flex; align-items: flex-end; margin-bottom: 6px; }
 .mp-duo img { width: 130px; height: auto; filter: drop-shadow(0 8px 10px rgba(0,0,0,.12)); }
 .mp-duo img + img { margin-left: -18px; }
 .mp-hero h1 { font-size: clamp(36px, 5.6vw, 58px); margin: 12px 0 10px; }
 .mp-hero h1 span { color: #e86f55; }
 .mp-hero p { color: var(--ink-soft); font-weight: 600; font-size: 17px; max-width: 560px; }
 
-.mp-lobby { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.mp-lobby { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 34px; align-items: center; margin-top: 6px; }
 .mp-card { min-height: 0; display: flex; flex-direction: column; gap: 14px; }
 .mp-h { font-size: 24px; margin: 6px 0 0; }
 .mp-field { display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 14px; color: var(--ink-soft); }
@@ -26,8 +26,22 @@
 .mp-game:has(input:checked) { border-color: var(--sage); background: var(--sage-soft); box-shadow: 0 4px 0 var(--sage); }
 .mp-game:has(input:focus-visible) { outline: 3px solid var(--sky); outline-offset: 2px; }
 .mp-range[hidden] { display: none; }
+.mp-pick { align-items: stretch; text-align: left; }
+.mp-pick h3 { text-align: center; }
+.mp-pick .mp-range { justify-content: center; }
+.mp-pick .btn.big { align-self: center; }
+.mp-pick .hint { text-align: center; }
 .mp-range .input { width: 130px; }
-.mp-card .btn.big { align-self: flex-start; }
+.mp-card .btn.big { align-self: stretch; justify-content: center; }
+.mp-pane { display: flex; flex-direction: column; gap: 12px; }
+.mp-pane[hidden] { display: none; }
+
+/* create / join switch */
+.mp-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 999px; background: var(--sage-soft); border: 2px solid var(--line); }
+.mp-switch button { position: relative; z-index: 1; border: 0; background: none; padding: 12px 10px; border-radius: 999px; font: 800 16px var(--font-body); color: var(--ink-soft); cursor: pointer; transition: color .25s; }
+.mp-switch button.on { color: var(--ink); }
+.mp-knob { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: #fff; box-shadow: 0 3px 0 var(--sage); transition: transform .35s var(--bounce); }
+.mp-switch.join .mp-knob { transform: translateX(100%); box-shadow: 0 3px 0 var(--honey); }
 .mp-code-input { font: 800 30px/1 var(--font-head); letter-spacing: .3em; text-align: center; text-transform: uppercase; }
 .mp-join .btn.big { align-self: stretch; justify-content: center; }
 
@@ -107,6 +121,31 @@
 .mp-slot { width: 34px; height: 42px; border-bottom: 4px solid var(--ink); display: grid; place-items: center; font: 700 24px/1 var(--font-head); }
 .mp-slot.hid { border-bottom-color: #d8cfbd; }
 
+.mp-lenbtn { align-self: flex-start; }
+.mp-lenbtn small { font-weight: 700; color: var(--ink-soft); }
+.mp-tag.soft { margin-left: 0; background: var(--honey-soft); }
+
+/* ---------- rules: pop-up, then a tab on the side ---------- */
+.mp-rules-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(47, 58, 46, .45); backdrop-filter: blur(4px); animation: mpFade .25s ease; }
+.mp-rules-modal[hidden] { display: none; }
+.mp-rules-card { width: min(520px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; background: #fff; border-radius: var(--r-lg); padding: 28px; box-shadow: var(--shadow-pop); display: flex; flex-direction: column; gap: 12px; animation: mpRise .35s var(--bounce); }
+.mp-rules-card h3 { font-size: 28px; margin: 0; }
+.mp-rules-card .btn { align-self: center; margin-top: 6px; }
+.mp-rules-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-weight: 600; line-height: 1.55; color: var(--ink); }
+.mp-rules-list .mp-tile, .mp-rules-list .mp-chip { min-width: 24px; height: 26px; font-size: 14px; border-radius: 7px; vertical-align: middle; }
+@keyframes mpFade { from { opacity: 0; } }
+@keyframes mpRise { from { transform: translateY(24px) scale(.96); opacity: 0; } }
+
+.mp-rules-tab { position: fixed; right: 0; top: 50%; z-index: 120; display: flex; align-items: center; transform: translate(calc(100% - 46px), -50%); transition: transform .35s var(--bounce); }
+.mp-rules-tab[hidden] { display: none; }
+.mp-rules-tab:hover, .mp-rules-tab:focus-within, .mp-rules-tab.open { transform: translate(0, -50%); }
+.mp-rules-tab.just-in { animation: mpNudge .9s ease; }
+@keyframes mpNudge { 30% { transform: translate(calc(100% - 70px), -50%); } }
+.mp-rules-handle { width: 46px; padding: 14px 0; border: 0; border-radius: 16px 0 0 16px; background: var(--honey); box-shadow: var(--shadow-soft); font: 800 15px var(--font-body); color: var(--ink); cursor: pointer; writing-mode: vertical-rl; transform: rotate(180deg); border-radius: 0 16px 16px 0; }
+.mp-rules-panel { width: min(340px, calc(100vw - 60px)); max-height: 70vh; overflow-y: auto; background: #fff; border: 2px solid var(--line); border-right: 0; border-radius: 22px 0 0 22px; padding: 18px 20px; box-shadow: var(--shadow-pop); }
+.mp-rules-panel h4 { font-size: 18px; margin: 0 0 10px; }
+.mp-rules-panel .mp-rules-list { font-size: 14px; gap: 8px; }
+
 /* ---------- the end ---------- */
 .mp-end { position: relative; overflow: hidden; background: linear-gradient(180deg, #fff 0, var(--sage-soft) 100%); }
 .mp-end.lost { background: linear-gradient(180deg, #fff 0, var(--honey-soft) 100%); }
@@ -123,7 +162,7 @@
 /* ---------- small screens ---------- */
 @media (max-width: 860px) {
   .mp-lobby, .mp-play { grid-template-columns: 1fr; }
-  .mp-hero { grid-template-columns: 1fr; text-align: center; }
+  .mp-hero { align-items: center; text-align: center; }
   .mp-hero p { margin: 0 auto; }
 }
 @media (max-width: 520px) {
