@@ -130,3 +130,17 @@ Gmail lets a free account send about 100 of these emails a day.
 - `sitemap.xml` lists every page and `robots.txt` points Google to it. Add new pages to the sitemap when you make them.
 - After uploading: add pandalion.in to **Google Search Console** and submit `https://pandalion.in/sitemap.xml`.
 
+
+## Log in, sign up & game scores (your pl_login table)
+
+Files: `js/auth.js` (popup + `window.PandalionAuth`), `supabase/pl-login-auth.sql`, score code at the end of `js/gaming-corner.js`.
+
+- Accounts are rows in your Supabase table **pl_login**. The website can NOT read that table (it's locked); it only calls these functions: `pl_signup`, `pl_signin` (username or email), `pl_session_user`, `pl_signout`, `pl_record_game`, `pl_get_stats`.
+- Passwords are stored scrambled (bcrypt). Old plain-text passwords keep working and are scrambled automatically at that person's next log in.
+- Tables: **pl_login** (logins only, nothing added), **pl_games** (gamekey, label: 1 Guess the Number, 2 Lion's Secret Code, 3 Guess the Word, 4 Hangman) and **pl_gamescore** (gamescorekey, loginkey → pl_login, game → pl_games.gamekey, player_wins, computer_wins, updated_at; one row per player per game). The SQL creates pl_games / pl_gamescore if missing and keeps them if you made them.
+- The game numbers are also in `js/auth.js` (GAMES list). If you change a gamekey in pl_games, change it there too.
+- Who's logged in: a signed ticket (loginkey + expiry + signature made from their scrambled password), kept in the browser's localStorage as `pandalion.session`, valid 60 days. Changing a user's password logs them out everywhere.
+- Scores show on the result screen, the Gaming Corner scoreboard and in "Your den".
+- Sign up asks for: username, given name, surname, email, password. New rows get revision 1, created and lastupdated = now.
+- One-time setup: Supabase → SQL Editor → New query → paste `supabase/pl-login-auth.sql` → Run. (It also removes any old read policies on pl_login, so nothing else can read it with the public key.)
+- Any element with `data-auth-open="login"` or `"signup"` opens the popup. Pages using it load supabase-js, then `js/auth.js`.
