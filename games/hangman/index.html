@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/pandalion.css?v=20261203f">
-  <link rel="stylesheet" href="../../css/gaming-corner.css?v=20261203f">
+  <link rel="stylesheet" href="../../css/pandalion.css?v=20261205a">
+  <link rel="stylesheet" href="../../css/gaming-corner.css?v=20261205a">
 </head>
 <body class="game-page" data-game="hang">
 
@@ -38,8 +38,11 @@
       <a href="../../index.html">Home</a>
       <a href="../../index.html#places">Our Places</a>
       <a class="active" href="../../pages/gaming-corner/index.html">🎮 Gaming Corner</a>
+      <a href="../../pages/play-together/index.html">👫 Play Together</a>
       <a class="nav-studio" href="../pandalion-ai/index.html">🤖 Pandalion AI</a>
+      <button class="btn honey park-btn park-btn-mobile" type="button" data-auth-open="login">🐾 Log in</button>
     </nav>
+    <button class="btn honey park-btn" type="button" data-auth-open="login">🐾 Log in</button>
   </div>
 </header>
 
@@ -80,6 +83,12 @@
         <span>Guess the word letter by letter. Every wrong letter pops one of the panda's balloons!</span>
         <span class="gc-play">Play →</span>
       </a>
+      <a class="game-card together" href="../../pages/play-together/index.html">
+        <span class="gc-emoji">👫</span>
+        <b>Play with a friend</b>
+        <span>Make a room, share the code and play any of these games online, one turn each.</span>
+        <span class="gc-play">Make a room →</span>
+      </a>
     </div>
   </section>
 
@@ -87,6 +96,7 @@
   <section id="number" class="view game" hidden>
     <a class="back" href="../../pages/gaming-corner/index.html">← All games</a>
     <h2 class="game-title">🔢 Guess the Number</h2>
+    <a class="mp-link" href="../../pages/play-together/index.html?game=number">👫 Play online with a friend</a>
 
     <div class="game-grid">
       <div class="board">
@@ -147,6 +157,7 @@
   <section id="code" class="view game" hidden>
     <a class="back" href="../../pages/gaming-corner/index.html">← All games</a>
     <h2 class="game-title">🔐 Lion's Secret Code</h2>
+    <a class="mp-link" href="../../pages/play-together/index.html?game=code">👫 Play online with a friend</a>
 
     <div class="game-grid">
       <div class="board">
@@ -189,6 +200,7 @@
   <section id="word" class="view game" hidden>
     <a class="back" href="../../pages/gaming-corner/index.html">← All games</a>
     <h2 class="game-title">🔤 Guess the Word</h2>
+    <a class="mp-link" href="../../pages/play-together/index.html?game=word">👫 Play online with a friend</a>
 
     <div class="game-grid">
       <div class="board">
@@ -234,6 +246,7 @@
   <section id="hang" class="view game" hidden>
     <a class="back" href="../../pages/gaming-corner/index.html">← All games</a>
     <h2 class="game-title">🎈 Hangman</h2>
+    <a class="mp-link" href="../../pages/play-together/index.html?game=hang">👫 Play online with a friend</a>
 
     <div class="game-grid">
       <div class="board">
@@ -299,8 +312,10 @@
   </div>
 </footer>
 
-<script src="../../js/config.js?v=20261203f"></script>
-<script src="../../js/main.js?v=20261203f"></script>
-<script src="../../js/gaming-corner.js?v=20261203f"></script>
+<script src="../../js/config.js?v=20261205a"></script>
+<script src="../../js/main.js?v=20261205a"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/auth.js?v=20261205a"></script>
+<script src="../../js/gaming-corner.js?v=20261205a"></script>
 </body>
 </html>
