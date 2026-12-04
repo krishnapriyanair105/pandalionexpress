@@ -144,3 +144,14 @@ Files: `js/auth.js` (popup + `window.PandalionAuth`), `supabase/pl-login-auth.sq
 - Sign up asks for: username, given name, surname, email, password. New rows get revision 1, created and lastupdated = now.
 - One-time setup: Supabase → SQL Editor → New query → paste `supabase/pl-login-auth.sql` → Run. (It also removes any old read policies on pl_login, so nothing else can read it with the public key.)
 - Any element with `data-auth-open="login"` or `"signup"` opens the popup. Pages using it load supabase-js, then `js/auth.js`.
+
+## Play Together (online 2-player rooms)
+
+Files: `pages/play-together/index.html`, `js/multiplayer.js`, `css/multiplayer.css`. Linked from the Gaming Corner menu card, the header nav on game pages, "Play online with a friend" on each game, and the home footer.
+
+- Make a room (pick a game; Guess the Number also picks the range) → share the 5-character code or the `?room=CODE` link → the friend joins. **The room maker plays second.**
+- Each player hides a secret for the other, then turns alternate. Rules: Number = higher/lower, no chance limit. Code = 4 digits, green/yellow/red. Word = ask one letter (green/red) or guess the word (wrong words red). Hangman = 6 balloons each, wrong letter pops yours, both out = both lose (if one is out, the other keeps going).
+- Runs on **Supabase Realtime** broadcast + presence, channel `pl-room-<CODE>`. No tables, no SQL. Secrets never leave the owner's device: guesses are checked on the owner's side and only the answer is sent back; both secrets are shown at the end.
+- Only 2 players per room (a third is told it's full). If someone leaves or refreshes, the other sees "left the room".
+- Multiplayer games do NOT count in the scoreboard.
+- Supabase setting: Realtime must allow public channels (Project Settings → Realtime → leave "Allow public access" / public channels ON, which is the default).
