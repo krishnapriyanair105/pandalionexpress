@@ -254,3 +254,8 @@ a.game-card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: var(-
 .sb-guest span:not(.sb-emoji) { color: var(--ink-soft); font-weight: 600; }
 .sb-emoji { font-size: 38px; }
 .sb-btns { display: flex; gap: 10px; }
+
+/* ---------- links to Play Together ---------- */
+.mp-link { display: inline-flex; align-items: center; gap: 6px; margin: -10px 0 18px; padding: 7px 14px; border-radius: 999px; background: var(--honey-soft); border: 2px solid #f5dd9c; font-weight: 800; color: var(--ink); text-decoration: none; transition: transform .2s; }
+.mp-link:hover { transform: translateY(-2px); }
+.game-card.together { background: linear-gradient(160deg, var(--honey-soft), #ffe6ee); border-style: dashed; }
