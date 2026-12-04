@@ -334,3 +334,26 @@ textarea.input { resize: vertical; min-height: 96px; }
   .leaf, .cloud { display: none; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Log in / Sign up (js/auth.js) ---------- */
+.auth-popup .popup-main { gap: 11px; }
+.auth-tabs { display: flex; gap: 6px; padding: 5px; background: var(--sage-soft); border: 2px solid var(--line); border-radius: 999px; align-self: stretch; }
+.auth-tabs button { flex: 1; border: 0; background: transparent; padding: 9px 12px; border-radius: 999px; font: 800 15px var(--font-body); color: var(--ink-soft); cursor: pointer; transition: background .2s, color .2s; }
+.auth-tabs button.on { background: #fff; color: var(--sage-dark); box-shadow: 0 3px 0 var(--sage); }
+.auth-pane { display: flex; flex-direction: column; gap: 11px; }
+.auth-pane[hidden] { display: none; }
+.auth-switch { font-size: 14px; color: var(--ink-soft); text-align: center; margin: 0; }
+.link-btn { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: var(--sage-dark); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.form-status.bad { color: #c2410c; }
+.auth-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.auth-actions .btn { flex: 1; justify-content: center; text-decoration: none; }
+.park-btn.signed-in { background: var(--sage-soft); box-shadow: 0 5px 0 var(--sage); }
+.stats-table-wrap { overflow-x: auto; border: 2px solid var(--line); border-radius: var(--r-sm); background: #fff; }
+.stats-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.stats-table th, .stats-table td { padding: 9px 10px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.stats-table thead th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); background: var(--cream, #fff8ec); }
+.stats-table tbody th, .stats-table tfoot th { text-align: left; font-weight: 700; }
+.stats-table tfoot th, .stats-table tfoot td { border-bottom: 0; background: var(--honey-soft, #fff3cf); font-weight: 800; }
+.stats-table td b { color: var(--sage-dark); }
+.auth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 420px) { .auth-row { grid-template-columns: 1fr; } }
