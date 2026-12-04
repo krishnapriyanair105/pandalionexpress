@@ -48,46 +48,42 @@
   <!-- ================= LOBBY ================= -->
   <section id="lobby" class="view">
     <a class="back" href="../gaming-corner/index.html">← Gaming Corner</a>
-    <div class="mp-hero">
-      <div class="mp-duo" aria-hidden="true">
-        <img src="../../assets/img/panda-wave.webp" alt="" width="150" height="170">
-        <img src="../../assets/img/lion-wave.webp" alt="" width="150" height="170">
-      </div>
-      <div>
+    <div class="mp-lobby">
+      <div class="mp-hero">
+        <div class="mp-duo" aria-hidden="true">
+          <img src="../../assets/img/panda-wave.webp" alt="" width="150" height="170">
+          <img src="../../assets/img/lion-wave.webp" alt="" width="150" height="170">
+        </div>
         <span class="eyebrow">👫 Play Together</span>
         <h1>Play with a <span>friend!</span></h1>
         <p>Make a room, send the code, and take turns. You each hide a secret for the other. First to crack it wins!</p>
       </div>
-    </div>
 
-    <div class="mp-lobby">
-      <div class="board mp-card">
+      <div class="board mp-card mp-switchcard">
+        <div class="mp-switch" role="tablist" aria-label="Create or join a room">
+          <span class="mp-knob" aria-hidden="true"></span>
+          <button type="button" role="tab" data-mode="create" aria-selected="true" class="on">🏠 Create room</button>
+          <button type="button" role="tab" data-mode="join" aria-selected="false">🔑 Join room</button>
+        </div>
+
         <label class="mp-field">
           <span>Your name</span>
           <input class="input" id="nick" maxlength="20" placeholder="e.g. Alan" autocomplete="nickname">
         </label>
 
-        <h2 class="mp-h">🏠 Make a room</h2>
-        <p class="hint">You'll play second. Your friend gets the first guess.</p>
-        <div class="mp-games" role="radiogroup" aria-label="Pick a game">
-          <label class="mp-game"><input type="radio" name="mpGame" value="number" checked><span>🔢</span><b>Guess the Number</b></label>
-          <label class="mp-game"><input type="radio" name="mpGame" value="code"><span>🔐</span><b>Lion's Secret Code</b></label>
-          <label class="mp-game"><input type="radio" name="mpGame" value="word"><span>🔤</span><b>Guess the Word</b></label>
-          <label class="mp-game"><input type="radio" name="mpGame" value="hang"><span>🎈</span><b>Hangman</b></label>
+        <div class="mp-pane" data-pane="create">
+          <p class="hint">You'll pick the game next, then share the code. Your friend gets the first guess.</p>
+          <button class="btn big" id="createBtn" type="button">Create a room ✨</button>
         </div>
-        <div class="range-row mp-range" id="mpRange">
-          <label>From <input class="input" id="rMin" type="number" inputmode="numeric" step="1" value="1"></label>
-          <span class="range-dash">to</span>
-          <label>To <input class="input" id="rMax" type="number" inputmode="numeric" step="1" value="100"></label>
-        </div>
-        <button class="btn big" id="createBtn" type="button">Create a room ✨</button>
-      </div>
 
-      <div class="board mp-card mp-join">
-        <h2 class="mp-h">🔑 Join a room</h2>
-        <p class="hint">Got a code from a friend? Type it here.</p>
-        <input class="input mp-code-input" id="joinCode" maxlength="5" placeholder="ABCDE" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <button class="btn honey big" id="joinBtn" type="button">Join room 🚪</button>
+        <div class="mp-pane" data-pane="join" hidden>
+          <label class="mp-field">
+            <span>Room code</span>
+            <input class="input mp-code-input" id="joinCode" maxlength="5" placeholder="ABCDE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </label>
+          <button class="btn honey big" id="joinBtn" type="button">Join room 🚪</button>
+        </div>
+
         <p class="hint bad" id="lobbyMsg" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -107,6 +103,24 @@
       <figure class="char"><img src="../../assets/img/panda-wave.webp" alt="" width="84" height="100"></figure>
       <div class="bubble" id="status" role="status" aria-live="polite">Setting up…</div>
     </div>
+
+    <!-- room maker picks the game -->
+    <form class="board mp-box mp-pick" id="pickBox" hidden autocomplete="off">
+      <h3>Pick a game 🎮</h3>
+      <div class="mp-games" role="radiogroup" aria-label="Pick a game">
+        <label class="mp-game"><input type="radio" name="mpGame" value="number"><span>🔢</span><b>Guess the Number</b></label>
+        <label class="mp-game"><input type="radio" name="mpGame" value="code"><span>🔐</span><b>Lion's Secret Code</b></label>
+        <label class="mp-game"><input type="radio" name="mpGame" value="word"><span>🔤</span><b>Guess the Word</b></label>
+        <label class="mp-game"><input type="radio" name="mpGame" value="hang"><span>🎈</span><b>Hangman</b></label>
+      </div>
+      <div class="range-row mp-range" id="mpRange" hidden>
+        <label>From <input class="input" id="rMin" type="number" inputmode="numeric" step="1" value="1"></label>
+        <span class="range-dash">to</span>
+        <label>To <input class="input" id="rMax" type="number" inputmode="numeric" step="1" value="100"></label>
+      </div>
+      <button class="btn big" type="submit">Let's go ✨</button>
+      <p class="hint bad" id="pickMsg" role="status" aria-live="polite"></p>
+    </form>
 
     <!-- waiting for friend -->
     <div class="board mp-box" id="waitBox" hidden>
@@ -159,10 +173,27 @@
     <p class="mp-leave"><button class="link-btn" id="leaveBtn" type="button">Leave room</button></p>
   </section>
 
+  <!-- rules: pop-up first, then a tab on the side -->
+  <div class="mp-rules-modal" id="rulesModal" role="dialog" aria-modal="true" aria-labelledby="rulesModalTitle" hidden>
+    <div class="mp-rules-card">
+      <span class="eyebrow">📜 How to play</span>
+      <h3 id="rulesModalTitle">Rules</h3>
+      <ul class="mp-rules-list" id="rulesModalList"></ul>
+      <button class="btn big" id="rulesOk" type="button">Got it! 👍</button>
+    </div>
+  </div>
+  <aside class="mp-rules-tab" id="rulesTab" hidden>
+    <button class="mp-rules-handle" id="rulesHandle" type="button" aria-expanded="false" aria-controls="rulesPanel">📜 Rules</button>
+    <div class="mp-rules-panel" id="rulesPanel">
+      <h4 id="rulesPanelTitle">Rules</h4>
+      <ul class="mp-rules-list" id="rulesPanelList"></ul>
+    </div>
+  </aside>
+
   <section class="seo-info" aria-labelledby="mpAbout">
     <h2 id="mpAbout">How Play Together works</h2>
     <ol>
-      <li><b>Make a room</b>, pick a game, and send the 5-letter code (or the invite link) to a friend.</li>
+      <li><b>Create a room</b>, pick a game, and send the 5-letter code (or the invite link) to a friend.</li>
       <li>Your friend <b>joins</b> and gets the first turn. The room maker plays second.</li>
       <li>You each <b>hide a secret</b> for the other: a number, a 4-digit code or a word.</li>
       <li>Take turns guessing. <b>First to crack the other's secret wins!</b></li>
@@ -171,7 +202,7 @@
     <ul>
       <li><b>Guess the Number:</b> the room maker sets the range. After each guess you're told "higher" or "lower". No limit on chances.</li>
       <li><b>Lion's Secret Code:</b> 4 digits. Green = right digit, right place. Yellow = in the code, wrong place. Red = not in the code.</li>
-      <li><b>Guess the Word:</b> on your turn, ask for one letter (green if it's in the word, red if not) or guess the whole word.</li>
+      <li><b>Guess the Word:</b> on your turn, ask for one letter (green if it's in the word, red if not), guess the whole word, or use your turn to see how many letters it has.</li>
       <li><b>Hangman:</b> you each have 6 balloons. Every wrong letter pops one of yours. If you both run out, you both lose!</li>
     </ul>
     <p class="tip">🔒 Your secret never leaves your device. Your friend's guesses are checked on your side, and both secrets are shown at the end.</p>
