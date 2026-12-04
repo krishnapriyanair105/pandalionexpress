@@ -564,8 +564,79 @@
     fig.classList.toggle("you", userWon);
     box.querySelector(".lion-party").classList.toggle("crowned", r.winner === "lion");
     confetti(box.querySelector(".confetti-box"));
+    saveScore(p, userWon, box);
     box.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
   }
+
+  /* ---------- scores for logged-in players (js/auth.js + Supabase) ---------- */
+  const GAME_OF = { n: "number", c: "code", w: "word", h: "hang" };
+  const AUTH = () => window.PandalionAuth;
+  function scoreLine(box) {
+    let line = box.querySelector(".score-line");
+    if (!line) {
+      line = document.createElement("p");
+      line.className = "score-line";
+      line.setAttribute("aria-live", "polite");
+      const after = box.querySelector("[id$='ResultText']");
+      after.insertAdjacentElement("afterend", line);
+    }
+    return line;
+  }
+  const recordHTML = (r) => {
+    const a = AUTH();
+    return `<b>Your record:</b> 🏆 You ${r.player_wins} · 🐼🦁 ${r.computer_wins} · <b>${a.percent(r)}</b> win rate`;
+  };
+  async function saveScore(p, userWon, box) {
+    const line = scoreLine(box);
+    const a = AUTH();
+    if (!a || !a.sb) { line.hidden = true; return; }
+    line.hidden = false;
+    await a.ready;
+    if (!a.user) {
+      line.innerHTML = `🐾 <button type="button" class="link-btn" data-auth-open="login">Log in</button> or <button type="button" class="link-btn" data-auth-open="signup">sign up</button> to save your wins and see your win %.`;
+      return;
+    }
+    line.textContent = "Saving your score…";
+    try {
+      const row = await a.recordGame(GAME_OF[p], userWon);
+      line.innerHTML = recordHTML(row);
+      paintScoreboard();
+    } catch (e) {
+      console.warn("[Pandalion] score not saved", e);
+      line.textContent = "Couldn't save this score right now. 🙈";
+    }
+  }
+
+  // Gaming Corner menu: a little scoreboard above the game cards
+  const board = (() => {
+    const menu = document.getElementById("menu");
+    if (!menu || !AUTH() || !AUTH().sb) return null;
+    const el = document.createElement("div");
+    el.className = "scoreboard";
+    el.id = "scoreboard";
+    const cards = menu.querySelector(".game-cards");
+    menu.insertBefore(el, cards);
+    return el;
+  })();
+  async function paintScoreboard() {
+    if (!board) return;
+    const a = AUTH();
+    if (!a.user) {
+      board.innerHTML = `<div class="sb-guest"><span class="sb-emoji" aria-hidden="true">🏆</span><div><b>Keep score!</b><span>Log in to save how many times you beat the panda and the lion, and your win %.</span></div>
+        <div class="sb-btns"><button type="button" class="btn honey" data-auth-open="login">Log in</button><button type="button" class="btn ghost" data-auth-open="signup">Sign up</button></div></div>`;
+      return;
+    }
+    board.innerHTML = `<h2>🏆 ${a.name().replace(/[&<>"']/g, "")}'s scoreboard</h2><div class="stats-table-wrap"><table class="stats-table"><tbody><tr><td>Counting your wins…</td></tr></tbody></table></div>`;
+    try { board.querySelector("table").innerHTML = a.statsTableHTML(await a.getStats()); }
+    catch (e) { board.querySelector("table").innerHTML = "<tbody><tr><td>Couldn't load your scores right now.</td></tr></tbody>"; }
+  }
+  if (AUTH() && AUTH().onChange) AUTH().onChange((user) => {
+    paintScoreboard();
+    // logged in from a result screen? update its "log in to save" line
+    if (user) document.querySelectorAll(".score-line").forEach((l) => {
+      if (l.querySelector("[data-auth-open]")) l.textContent = "🎉 You're logged in! Your next games will be saved.";
+    });
+  });
 
   /* ---------- physical keyboard ---------- */
   document.addEventListener("keydown", (e) => {
