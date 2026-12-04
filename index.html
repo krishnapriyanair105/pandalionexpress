@@ -22,8 +22,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/pandalion.css?v=20261203f">
-  <link rel="stylesheet" href="css/home.css?v=20261203f">
+  <link rel="stylesheet" href="css/pandalion.css?v=20261204a">
+  <link rel="stylesheet" href="css/home.css?v=20261204a">
 </head>
 <body>
 
@@ -41,9 +41,9 @@
       <a class="nav-studio" href="pages/pandalion-ai/index.html">🤖 Pandalion AI <span class="badge-new">NEW</span></a>
       <a href="#about">About</a>
       <a href="#news">News</a>
-      <button class="btn honey park-btn park-btn-mobile" data-popup="loginOverlay">🐾 Enter the Park</button>
+      <button class="btn honey park-btn park-btn-mobile" type="button" data-auth-open="login">🐾 Enter the Park</button>
     </nav>
-    <button class="btn honey park-btn" data-popup="loginOverlay">🐾 Enter the Park</button>
+    <button class="btn honey park-btn" type="button" data-auth-open="login">🐾 Enter the Park</button>
   </div>
 </header>
 
@@ -289,29 +289,6 @@
 
 <!-- ================= POPUPS ================= -->
 
-<!-- Login -->
-<div id="loginOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-  <div class="popup">
-    <button class="popup-close" aria-label="Close">✕</button>
-    <div class="popup-split">
-      <div class="popup-side">
-        <span class="eyebrow">🌿 Pandalion Park</span>
-        <h2 id="loginTitle">Hello, BambooCub!</h2>
-        <p>Ready to enter the forest? Your little den awaits.</p>
-        <img class="popup-panda" src="assets/img/panda-wave.webp" alt="" aria-hidden="true">
-      </div>
-      <form class="popup-main" id="loginForm">
-        <h3>🏡 Welcome back!</h3>
-        <p class="sub">We've saved you a spot.</p>
-        <input class="input" id="username" type="text" placeholder="Username" autocomplete="username" required>
-        <input class="input" id="password" type="password" placeholder="Password" autocomplete="current-password" required>
-        <button type="submit" class="btn">Enter the forest ✨</button>
-        <p class="form-status" id="loginStatus" role="status"></p>
-      </form>
-    </div>
-  </div>
-</div>
-
 <!-- Suggest Box -->
 <div id="suggestionOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="suggestTitle">
   <div class="popup">
@@ -359,9 +336,10 @@
   </div>
 </div>
 
-<script src="js/config.js?v=20261203f"></script>
-<script src="js/main.js?v=20261203f"></script>
+<script src="js/config.js?v=20261204a"></script>
+<script src="js/main.js?v=20261204a"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/home.js?v=20261203f"></script>
+<script src="js/auth.js?v=20261204a"></script>
+<script src="js/home.js?v=20261204a"></script>
 </body>
 </html>
