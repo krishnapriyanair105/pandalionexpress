@@ -1,0 +1,354 @@
+-- =========================================================
+-- PANDALION: log in / sign up with your own pl_login table + game scores
+-- Paste ALL of this into Supabase → SQL Editor → New query → Run.
+-- Safe to run more than once.
+-- Tables:  pl_login      your login table (nothing is added to it)
+--          pl_games      gamekey, label           (the list of games)
+--          pl_gamescore  gamescorekey, loginkey, game (= pl_games.gamekey),
+--                        player_wins, computer_wins, updated_at
+--
+-- What it does
+--   1. Locks pl_login so the website (public anon key) can NOT read it.
+--      Passwords and personal details stay private.
+--   2. Passwords are stored scrambled (bcrypt). Old plain-text passwords
+--      still work: they are upgraded the next time that person logs in.
+--   3. Creates pl_games and pl_gamescore if they don't exist yet (keeps yours if they do).
+--   4. Log in / sign up / scores go through the functions below only.
+--      Logged-in visitors get a signed ticket (made from their loginkey and
+--      scrambled password), so no sessions table is needed.
+-- =========================================================
+
+create extension if not exists pgcrypto with schema extensions;
+
+-- ---------- 1. make pl_login ready ----------
+do $$
+declare
+  col record;
+  pol record;
+  seq text;
+begin
+  -- the scrambled password is 60 characters, so make sure the column can hold it
+  select data_type, character_maximum_length into col
+    from information_schema.columns
+   where table_schema = 'public' and table_name = 'pl_login' and column_name = 'password';
+  if col.character_maximum_length is not null and col.character_maximum_length < 100 then
+    execute 'alter table public.pl_login alter column password type text';
+  end if;
+
+  -- new users need a loginkey: add an automatic one if the column has none
+  select data_type, column_default, is_identity into col
+    from information_schema.columns
+   where table_schema = 'public' and table_name = 'pl_login' and column_name = 'loginkey';
+  if col.column_default is null and col.is_identity = 'NO' then
+    if col.data_type = 'uuid' then
+      execute 'alter table public.pl_login alter column loginkey set default gen_random_uuid()';
+    elsif col.data_type in ('integer', 'bigint', 'smallint', 'numeric') then
+      seq := 'pl_login_loginkey_seq';
+      execute format('create sequence if not exists public.%I', seq);
+      execute format('select setval(''public.%I'', greatest(coalesce((select max(loginkey)::bigint from public.pl_login), 0), 0) + 1, false)', seq);
+      execute format('alter table public.pl_login alter column loginkey set default nextval(''public.%I'')', seq);
+    else
+      execute 'alter table public.pl_login alter column loginkey set default gen_random_uuid()::text';
+    end if;
+  end if;
+
+  -- lock the table: no policies = nobody can read or change it from the website
+  execute 'alter table public.pl_login enable row level security';
+  for pol in select policyname from pg_policies where schemaname = 'public' and tablename = 'pl_login' loop
+    execute format('drop policy %I on public.pl_login', pol.policyname);
+  end loop;
+end $$;
+
+revoke all on table public.pl_login from anon, authenticated;
+
+-- ---------- 2. gaming tables: pl_games and pl_gamescore ----------
+create table if not exists public.pl_games (
+  gamekey integer primary key,
+  label   text    not null
+);
+-- the website uses these numbers: 1 Guess the Number, 2 Lion's Secret Code, 3 Guess the Word, 4 Hangman
+insert into public.pl_games (gamekey, label)
+select v.k, v.l
+  from (values (1, 'Guess the Number'), (2, 'Lion''s Secret Code'), (3, 'Guess the Word'), (4, 'Hangman')) v(k, l)
+ where not exists (select 1 from public.pl_games g where g.gamekey = v.k);
+
+do $$
+declare
+  v_type   text;
+  v_unique boolean;
+  v_old    boolean := false;
+begin
+  -- an earlier version of this file made pl_gamescore with text game names: keep its scores
+  if to_regclass('public.pl_gamescore') is not null and not exists (
+       select 1 from information_schema.columns
+        where table_schema = 'public' and table_name = 'pl_gamescore' and column_name = 'gamescorekey') then
+    alter table public.pl_gamescore rename to pl_gamescore_old;
+    v_old := true;
+  end if;
+
+  select format_type(a.atttypid, a.atttypmod) into v_type
+    from pg_attribute a
+   where a.attrelid = 'public.pl_login'::regclass and a.attname = 'loginkey' and not a.attisdropped;
+  select exists (
+    select 1 from pg_constraint c
+     where c.conrelid = 'public.pl_login'::regclass and c.contype in ('p', 'u')
+       and c.conkey = array[(select attnum from pg_attribute where attrelid = 'public.pl_login'::regclass and attname = 'loginkey')]
+  ) into v_unique;
+
+  if to_regclass('public.pl_gamescore') is null then
+    execute format($t$
+      create table public.pl_gamescore (
+        gamescorekey  bigint      generated by default as identity primary key,
+        loginkey      %s          not null %s,
+        game          integer     not null references public.pl_games (gamekey),
+        player_wins   integer     not null default 0 check (player_wins >= 0),
+        computer_wins integer     not null default 0 check (computer_wins >= 0),
+        updated_at    timestamptz not null default now()
+      )$t$, v_type,
+      case when v_unique then 'references public.pl_login (loginkey) on delete cascade' else '' end);
+  end if;
+
+  -- if you made pl_gamescore yourself: add anything the website needs
+  alter table public.pl_gamescore add column if not exists player_wins   integer     not null default 0;
+  alter table public.pl_gamescore add column if not exists computer_wins integer     not null default 0;
+  alter table public.pl_gamescore add column if not exists updated_at    timestamptz not null default now();
+  if exists (select 1 from information_schema.columns
+              where table_schema = 'public' and table_name = 'pl_gamescore' and column_name = 'gamescorekey'
+                and column_default is null and is_identity = 'NO') then
+    create sequence if not exists public.pl_gamescore_gamescorekey_seq;
+    perform setval('public.pl_gamescore_gamescorekey_seq',
+                   coalesce((select max(gamescorekey)::bigint from public.pl_gamescore), 0) + 1, false);
+    alter table public.pl_gamescore alter column gamescorekey set default nextval('public.pl_gamescore_gamescorekey_seq');
+  end if;
+
+  if v_old then
+    execute format($m$
+      insert into public.pl_gamescore (loginkey, game, player_wins, computer_wins, updated_at)
+      select o.loginkey::text::%s, m.k, o.player_wins, o.computer_wins, o.updated_at
+        from public.pl_gamescore_old o
+        join (values ('number', 1), ('code', 2), ('word', 3), ('hang', 4)) m(name, k) on m.name = o.game$m$, v_type);
+    drop table public.pl_gamescore_old;
+  end if;
+end $$;
+
+-- one row per player per game
+create unique index if not exists pl_gamescore_player_game on public.pl_gamescore (loginkey, game);
+
+alter table public.pl_games     enable row level security;
+alter table public.pl_gamescore enable row level security;
+revoke all on table public.pl_gamescore from anon, authenticated;
+-- the list of games is not secret: the website may read it
+grant select on table public.pl_games to anon, authenticated;
+drop policy if exists "Anyone can read the game list" on public.pl_games;
+create policy "Anyone can read the game list" on public.pl_games for select to anon, authenticated using (true);
+
+-- tidy up the earlier versions, if they were run: move any scores out of pl_login.gamestats,
+-- then remove that column and the old sessions table
+do $$
+begin
+  if exists (select 1 from information_schema.columns
+              where table_schema = 'public' and table_name = 'pl_login' and column_name = 'gamestats') then
+    execute $m$
+      insert into public.pl_gamescore as g (loginkey, game, player_wins, computer_wins)
+      select l.loginkey, m.k, coalesce((e.value->>'player_wins')::int, 0), coalesce((e.value->>'computer_wins')::int, 0)
+        from public.pl_login l, jsonb_each(coalesce(l.gamestats, '{}'::jsonb)) e
+        join (values ('number', 1), ('code', 2), ('word', 3), ('hang', 4)) m(name, k) on m.name = e.key
+      on conflict (loginkey, game) do update
+        set player_wins   = g.player_wins   + excluded.player_wins,
+            computer_wins = g.computer_wins + excluded.computer_wins$m$;
+    execute 'alter table public.pl_login drop column gamestats';
+  end if;
+end $$;
+drop function if exists public.pl_record_game(text, boolean);
+drop function if exists public.pl_record_game(text, text, boolean);
+drop function if exists public.pl_get_stats(text);
+drop function if exists public.pl__new_session(text);
+drop table if exists public.pl_sessions;
+
+-- ---------- 3. helpers (not callable from the website) ----------
+create or replace function public.pl__user_json(p_key text)
+returns json
+language sql stable security definer set search_path = public
+as $$
+  select json_build_object(
+    'loginkey',  l.loginkey::text,
+    'username',  l.username,
+    'givenname', l.givenname,
+    'surname',   l.surname,
+    'email',     l.emailaddress)
+  from public.pl_login l where l.loginkey::text = p_key limit 1
+$$;
+
+-- ticket = loginkey . expiry . signature (signed with the user's scrambled password)
+create or replace function public.pl__sign(p_key text, p_exp bigint, p_pw text)
+returns text
+language sql immutable security definer set search_path = public, extensions
+as $$
+  select encode(hmac(p_key || '.' || p_exp::text, coalesce(p_pw, '') || 'pandalion', 'sha256'), 'hex')
+$$;
+
+create or replace function public.pl__session_key(p_token text)
+returns text
+language plpgsql stable security definer set search_path = public, extensions
+as $$
+declare
+  m text[] := regexp_match(coalesce(p_token, ''), '^(.+)\.([0-9]+)\.([0-9a-f]{64})$');
+  v_pw text;
+begin
+  if m is null or m[2]::bigint < extract(epoch from now())::bigint then return null; end if;
+  select password into v_pw from public.pl_login where loginkey::text = m[1] limit 1;
+  if v_pw is null or public.pl__sign(m[1], m[2]::bigint, v_pw) <> m[3] then return null; end if;
+  return m[1];
+end $$;
+
+create or replace function public.pl__new_ticket(p_key text)
+returns json
+language plpgsql security definer set search_path = public, extensions
+as $$
+declare
+  v_exp bigint := extract(epoch from now() + interval '60 days')::bigint;
+  v_pw  text;
+begin
+  select password into v_pw from public.pl_login where loginkey::text = p_key limit 1;
+  return json_build_object(
+    'token', p_key || '.' || v_exp || '.' || public.pl__sign(p_key, v_exp, v_pw),
+    'user',  public.pl__user_json(p_key));
+end $$;
+
+-- ---------- 4. functions the website calls ----------
+
+-- Sign up: creates the pl_login row (password scrambled) and logs in.
+create or replace function public.pl_signup(
+  p_username text, p_email text, p_password text,
+  p_givenname text default null, p_surname text default null)
+returns json
+language plpgsql security definer set search_path = public, extensions
+as $$
+declare
+  v_user  text := btrim(coalesce(p_username, ''));
+  v_email text := lower(btrim(coalesce(p_email, '')));
+  v_key   text;
+begin
+  if length(v_user) < 3 or length(v_user) > 24 or v_user !~ '^[A-Za-z0-9_.-]+$' then
+    raise exception 'BAD_USERNAME';
+  end if;
+  if v_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'BAD_EMAIL'; end if;
+  if length(coalesce(p_password, '')) < 6 then raise exception 'WEAK_PASSWORD'; end if;
+  if exists (select 1 from public.pl_login where lower(username) = lower(v_user)) then
+    raise exception 'USERNAME_TAKEN';
+  end if;
+  if exists (select 1 from public.pl_login where lower(emailaddress) = v_email) then
+    raise exception 'EMAIL_TAKEN';
+  end if;
+
+  insert into public.pl_login (username, password, givenname, surname, emailaddress, revision, created, lastupdated)
+  values (v_user, crypt(p_password, gen_salt('bf', 10)),
+          nullif(btrim(coalesce(p_givenname, '')), ''), nullif(btrim(coalesce(p_surname, '')), ''),
+          v_email, 1, now(), now())
+  returning loginkey::text into v_key;
+
+  return public.pl__new_ticket(v_key);
+end $$;
+
+-- Log in with username OR email.
+create or replace function public.pl_signin(p_login text, p_password text)
+returns json
+language plpgsql security definer set search_path = public, extensions
+as $$
+declare
+  v_login text := lower(btrim(coalesce(p_login, '')));
+  r record;
+begin
+  select loginkey::text as k, password as pw into r
+    from public.pl_login
+   where lower(username) = v_login or lower(emailaddress) = v_login
+   order by (lower(username) = v_login) desc
+   limit 1;
+
+  if r.k is null or r.pw is null or coalesce(p_password, '') = '' then
+    perform pg_sleep(0.4);                       -- slows down password guessing
+    raise exception 'BAD_LOGIN';
+  end if;
+
+  if r.pw like '$2_$%' then                      -- already scrambled
+    if crypt(p_password, r.pw) <> r.pw then perform pg_sleep(0.4); raise exception 'BAD_LOGIN'; end if;
+  else                                           -- old plain-text password: check, then scramble it
+    if r.pw <> p_password then perform pg_sleep(0.4); raise exception 'BAD_LOGIN'; end if;
+    update public.pl_login set password = crypt(p_password, gen_salt('bf', 10)) where loginkey::text = r.k;
+  end if;
+
+  return public.pl__new_ticket(r.k);
+end $$;
+
+-- Who is logged in with this token? (null when the token is old or wrong)
+create or replace function public.pl_session_user(p_token text)
+returns json
+language sql stable security definer set search_path = public
+as $$
+  select public.pl__user_json(public.pl__session_key(p_token))
+$$;
+
+-- Log out happens in the browser (it forgets the ticket). Kept so the website can call it.
+create or replace function public.pl_signout(p_token text)
+returns void
+language sql security definer set search_path = public
+as $$ select null::void $$;
+
+-- Save one finished game for the logged-in player.
+-- p_game is the gamekey from pl_games (1 = Guess the Number, 2 = Lion's Secret Code, 3 = Guess the Word, 4 = Hangman).
+create or replace function public.pl_record_game(p_token text, p_game integer, p_won boolean)
+returns table (game integer, label text, player_wins integer, computer_wins integer)
+language plpgsql security definer set search_path = public
+as $$
+#variable_conflict use_column
+declare
+  v_key text := public.pl__session_key(p_token);
+begin
+  if v_key is null then raise exception 'NOT_LOGGED_IN'; end if;
+  if not exists (select 1 from public.pl_games where gamekey = p_game) then raise exception 'BAD_GAME'; end if;
+  return query
+    with saved as (
+      insert into public.pl_gamescore as g (loginkey, game, player_wins, computer_wins)
+      select l.loginkey, p_game, case when p_won then 1 else 0 end, case when p_won then 0 else 1 end
+        from public.pl_login l where l.loginkey::text = v_key limit 1
+      on conflict (loginkey, game) do update
+        set player_wins   = coalesce(g.player_wins, 0)   + excluded.player_wins,
+            computer_wins = coalesce(g.computer_wins, 0) + excluded.computer_wins,
+            updated_at    = now()
+      returning g.game, g.player_wins, g.computer_wins
+    )
+    select s.game::integer, pg.label::text, s.player_wins::integer, s.computer_wins::integer
+      from saved s join public.pl_games pg on pg.gamekey = s.game;
+end $$;
+
+-- All of the logged-in player's scores (one row per game in pl_games, zeros if never played).
+create or replace function public.pl_get_stats(p_token text)
+returns table (game integer, label text, player_wins integer, computer_wins integer)
+language plpgsql stable security definer set search_path = public
+as $$
+#variable_conflict use_column
+declare v_key text := public.pl__session_key(p_token);
+begin
+  if v_key is null then raise exception 'NOT_LOGGED_IN'; end if;
+  return query
+    select pg.gamekey::integer, pg.label::text, coalesce(g.player_wins, 0)::integer, coalesce(g.computer_wins, 0)::integer
+      from public.pl_games pg
+      left join public.pl_gamescore g on g.game = pg.gamekey and g.loginkey::text = v_key
+     order by pg.gamekey;
+end $$;
+
+-- ---------- 5. who may call what ----------
+revoke all on function public.pl__user_json(text)   from public, anon, authenticated;
+revoke all on function public.pl__session_key(text) from public, anon, authenticated;
+revoke all on function public.pl__new_ticket(text) from public, anon, authenticated;
+revoke all on function public.pl__sign(text, bigint, text) from public, anon, authenticated;
+
+grant execute on function public.pl_signup(text, text, text, text, text)  to anon, authenticated;
+grant execute on function public.pl_signin(text, text)                    to anon, authenticated;
+grant execute on function public.pl_session_user(text)                    to anon, authenticated;
+grant execute on function public.pl_signout(text)                         to anon, authenticated;
+grant execute on function public.pl_record_game(text, integer, boolean)   to anon, authenticated;
+grant execute on function public.pl_get_stats(text)                       to anon, authenticated;
+
+-- tell Supabase's API about the new functions right away
+notify pgrst, 'reload schema';
