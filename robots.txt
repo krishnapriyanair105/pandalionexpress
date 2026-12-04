@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 Disallow: /google-apps-script/
+Disallow: /supabase/
 
 Sitemap: https://pandalion.in/sitemap.xml
