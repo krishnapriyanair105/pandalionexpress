@@ -3,16 +3,11 @@
    ========================================================= */
 (function () {
   const cfg = window.PANDALION_CONFIG || {};
-  const sb = window.supabase && cfg.supabaseUrl
+  const sb = (window.PandalionAuth && window.PandalionAuth.sb) || (window.supabase && cfg.supabaseUrl
     ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey)
-    : null;
+    : null);
 
-  /* ---------- Login (Pandalion Park isn't built yet) ---------- */
-  document.getElementById("loginForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const status = document.getElementById("loginStatus");
-    status.textContent = "🌱 The Park gates open soon! We'll save your spot.";
-  });
+  /* Log in / Sign up lives in js/auth.js (shared with the Gaming Corner). */
 
   /* ---------- Suggest Box → Supabase table pl_suggestions + email ---------- */
   const form = document.getElementById("suggestionForm");
