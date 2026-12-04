@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffe4ec">
+  <title>Play Online With a Friend: Guess the Number, Code, Word &amp; Hangman | Pandalion</title>
+  <meta name="description" content="Play free online two-player games with a friend: Guess the Number, Lion's Secret Code, Guess the Word and Hangman. Make a room, share the code, and take turns. No sign-up.">
+  <link rel="canonical" href="https://pandalion.in/pages/play-together/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pandalion">
+  <meta property="og:title" content="Play Online With a Friend | Pandalion">
+  <meta property="og:description" content="Free two-player games: make a room, share the code, take turns. Guess the Number, Secret Code, Guess the Word and Hangman.">
+  <meta property="og:url" content="https://pandalion.in/pages/play-together/">
+  <meta property="og:image" content="https://pandalion.in/assets/img/logo-512.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pandalion Play Together","url":"https://pandalion.in/pages/play-together/","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free online two-player versions of Guess the Number, Lion's Secret Code, Guess the Word and Hangman. Create a room, share the code and play with a friend.","isPartOf":{"@type":"WebSite","name":"Pandalion","url":"https://pandalion.in/"}}</script>
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/pandalion.css?v=20261205a">
+  <link rel="stylesheet" href="../../css/gaming-corner.css?v=20261205a">
+  <link rel="stylesheet" href="../../css/multiplayer.css?v=20261205a">
+</head>
+<body class="game-page">
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="../../index.html" aria-label="Pandalion home">
+      <img class="logo-mark" src="../../assets/img/logo.svg" alt="" width="132" height="84">
+      <span class="logo-word">Panda<span>lion</span></span>
+    </a>
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main">
+      <a href="../../index.html">Home</a>
+      <a href="../gaming-corner/index.html">🎮 Gaming Corner</a>
+      <a class="active" href="index.html">👫 Play Together</a>
+      <a class="nav-studio" href="../pandalion-ai/index.html">🤖 Pandalion AI</a>
+      <button class="btn honey park-btn park-btn-mobile" type="button" data-auth-open="login">🐾 Log in</button>
+    </nav>
+    <button class="btn honey park-btn" type="button" data-auth-open="login">🐾 Log in</button>
+  </div>
+</header>
+
+<main class="wrap game-main">
+
+  <!-- ================= LOBBY ================= -->
+  <section id="lobby" class="view">
+    <a class="back" href="../gaming-corner/index.html">← Gaming Corner</a>
+    <div class="mp-hero">
+      <div class="mp-duo" aria-hidden="true">
+        <img src="../../assets/img/panda-wave.webp" alt="" width="150" height="170">
+        <img src="../../assets/img/lion-wave.webp" alt="" width="150" height="170">
+      </div>
+      <div>
+        <span class="eyebrow">👫 Play Together</span>
+        <h1>Play with a <span>friend!</span></h1>
+        <p>Make a room, send the code, and take turns. You each hide a secret for the other. First to crack it wins!</p>
+      </div>
+    </div>
+
+    <div class="mp-lobby">
+      <div class="board mp-card">
+        <label class="mp-field">
+          <span>Your name</span>
+          <input class="input" id="nick" maxlength="20" placeholder="e.g. Alan" autocomplete="nickname">
+        </label>
+
+        <h2 class="mp-h">🏠 Make a room</h2>
+        <p class="hint">You'll play second. Your friend gets the first guess.</p>
+        <div class="mp-games" role="radiogroup" aria-label="Pick a game">
+          <label class="mp-game"><input type="radio" name="mpGame" value="number" checked><span>🔢</span><b>Guess the Number</b></label>
+          <label class="mp-game"><input type="radio" name="mpGame" value="code"><span>🔐</span><b>Lion's Secret Code</b></label>
+          <label class="mp-game"><input type="radio" name="mpGame" value="word"><span>🔤</span><b>Guess the Word</b></label>
+          <label class="mp-game"><input type="radio" name="mpGame" value="hang"><span>🎈</span><b>Hangman</b></label>
+        </div>
+        <div class="range-row mp-range" id="mpRange">
+          <label>From <input class="input" id="rMin" type="number" inputmode="numeric" step="1" value="1"></label>
+          <span class="range-dash">to</span>
+          <label>To <input class="input" id="rMax" type="number" inputmode="numeric" step="1" value="100"></label>
+        </div>
+        <button class="btn big" id="createBtn" type="button">Create a room ✨</button>
+      </div>
+
+      <div class="board mp-card mp-join">
+        <h2 class="mp-h">🔑 Join a room</h2>
+        <p class="hint">Got a code from a friend? Type it here.</p>
+        <input class="input mp-code-input" id="joinCode" maxlength="5" placeholder="ABCDE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button class="btn honey big" id="joinBtn" type="button">Join room 🚪</button>
+        <p class="hint bad" id="lobbyMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROOM ================= -->
+  <section id="room" class="view" hidden>
+    <div class="mp-top">
+      <div>
+        <h2 class="game-title" id="roomTitle">🔢 Guess the Number</h2>
+        <div class="mp-players" id="players"></div>
+      </div>
+      <div class="mp-code-chip">Room <b id="roomCode">-----</b></div>
+    </div>
+
+    <div class="cast mp-status">
+      <figure class="char"><img src="../../assets/img/panda-wave.webp" alt="" width="84" height="100"></figure>
+      <div class="bubble" id="status" role="status" aria-live="polite">Setting up…</div>
+    </div>
+
+    <!-- waiting for friend -->
+    <div class="board mp-box" id="waitBox" hidden>
+      <h3>Send this code to your friend</h3>
+      <div class="mp-big-code" id="bigCode">-----</div>
+      <div class="mp-share">
+        <button class="btn" id="copyLink" type="button">📋 Copy invite link</button>
+        <a class="btn honey" id="waLink" target="_blank" rel="noopener">💬 Share on WhatsApp</a>
+      </div>
+      <p class="hint">Keep this page open. The game starts as soon as they join.</p>
+    </div>
+
+    <!-- set your secret -->
+    <form class="board mp-box" id="secretBox" hidden autocomplete="off">
+      <h3 id="secretTitle">Pick a secret for your friend</h3>
+      <p class="hint" id="secretHint"></p>
+      <input class="input mp-secret" id="secretInput" required>
+      <button class="btn big" type="submit" id="secretBtn">Lock it in 🔒</button>
+      <p class="hint bad" id="secretMsg" role="status" aria-live="polite"></p>
+    </form>
+
+    <!-- playing -->
+    <div class="mp-play" id="playBox" hidden>
+      <div class="board mp-side mine">
+        <h3 id="mineTitle">Your guesses</h3>
+        <div id="mineExtra"></div>
+        <div id="guessArea" class="mp-guess"></div>
+        <ol class="mp-log" id="mineLog"></ol>
+      </div>
+      <div class="board mp-side theirs">
+        <h3 id="theirsTitle">Friend's guesses</h3>
+        <div id="theirsExtra"></div>
+        <ol class="mp-log" id="theirsLog"></ol>
+      </div>
+    </div>
+
+    <!-- game over -->
+    <div class="board mp-box mp-end" id="endBox" hidden>
+      <div class="confetti-box" aria-hidden="true"></div>
+      <h3 id="endTitle">🎉 You win!</h3>
+      <p id="endText"></p>
+      <div class="mp-reveal" id="reveal"></div>
+      <div class="mp-share">
+        <button class="btn big" id="rematchBtn" type="button">🔁 Rematch</button>
+        <button class="btn ghost" id="leaveBtn2" type="button">Leave room</button>
+      </div>
+      <p class="hint" id="rematchMsg" role="status" aria-live="polite"></p>
+    </div>
+
+    <p class="mp-leave"><button class="link-btn" id="leaveBtn" type="button">Leave room</button></p>
+  </section>
+
+  <section class="seo-info" aria-labelledby="mpAbout">
+    <h2 id="mpAbout">How Play Together works</h2>
+    <ol>
+      <li><b>Make a room</b>, pick a game, and send the 5-letter code (or the invite link) to a friend.</li>
+      <li>Your friend <b>joins</b> and gets the first turn. The room maker plays second.</li>
+      <li>You each <b>hide a secret</b> for the other: a number, a 4-digit code or a word.</li>
+      <li>Take turns guessing. <b>First to crack the other's secret wins!</b></li>
+    </ol>
+    <h3>The games</h3>
+    <ul>
+      <li><b>Guess the Number:</b> the room maker sets the range. After each guess you're told "higher" or "lower". No limit on chances.</li>
+      <li><b>Lion's Secret Code:</b> 4 digits. Green = right digit, right place. Yellow = in the code, wrong place. Red = not in the code.</li>
+      <li><b>Guess the Word:</b> on your turn, ask for one letter (green if it's in the word, red if not) or guess the whole word.</li>
+      <li><b>Hangman:</b> you each have 6 balloons. Every wrong letter pops one of yours. If you both run out, you both lose!</li>
+    </ul>
+    <p class="tip">🔒 Your secret never leaves your device. Your friend's guesses are checked on your side, and both secrets are shown at the end.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img class="footer-panda" src="../../assets/img/panda-sit.webp" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <div class="footer-brand"><img src="../../assets/img/logo.svg" alt="" width="132" height="84">Pandalion</div>
+    <p>Made with a little code, a lot of care, and room for a break.</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="../../index.html">Home</a>
+      <a href="../gaming-corner/index.html">Gaming Corner</a>
+      <a href="index.html">Play Together</a>
+      <a href="../pandalion-ai/index.html">Pandalion AI</a>
+    </nav>
+    <small>© <span class="year">2026</span> Pandalion. Made with love.</small>
+  </div>
+</footer>
+
+<script src="../../js/config.js?v=20261205a"></script>
+<script src="../../js/main.js?v=20261205a"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/auth.js?v=20261205a"></script>
+<script src="../../js/multiplayer.js?v=20261205a"></script>
+</body>
+</html>
