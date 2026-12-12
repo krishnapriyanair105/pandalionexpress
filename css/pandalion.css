@@ -357,3 +357,11 @@ textarea.input { resize: vertical; min-height: 96px; }
 .stats-table td b { color: var(--sage-dark); }
 .auth-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 420px) { .auth-row { grid-template-columns: 1fr; } }
+
+/* ---------- footer: YouTube & Instagram ---------- */
+.footer-social { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 14px; }
+.footer-social a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px; color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 4px 0 rgba(0,0,0,.15); transition: transform .2s; }
+.footer-social a:hover { transform: translateY(-3px); }
+.footer-social a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.footer-social .yt { background: #ff3b30; }
+.footer-social .ig { background: linear-gradient(45deg, #f9a03f, #e1306c 55%, #833ab4); }
